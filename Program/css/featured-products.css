@@ -1,0 +1,38 @@
+/* ===== Layout section ===== */
+.hm-fp-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 8px; }
+.hm-fp-head .section-head { margin-bottom: 36px; }
+.hm-fp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+
+/* ===== Kartu produk unggulan ===== */
+.hm-fp-card {
+  position: relative; display: flex; flex-direction: column; overflow: hidden;
+  background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius-lg);
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.hm-fp-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+.hm-fp-media { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 3; background: var(--sage-light); }
+.hm-fp-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.hm-fp-card:hover .hm-fp-media img { transform: scale(1.06); }
+.hm-fp-media .badge { position: absolute; top: 12px; left: 12px; }
+.hm-fp-body { display: flex; flex-direction: column; flex: 1; gap: 6px; padding: 18px 18px 20px; }
+.hm-fp-cat { font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.hm-fp-name { font-size: 1.02rem; font-weight: 700; line-height: 1.3; }
+.hm-fp-name a:hover { color: var(--orange-dark); }
+.hm-fp-rate { display: flex; align-items: center; gap: 8px; font-size: .8rem; color: var(--muted); }
+.hm-fp-price { margin-top: auto; padding-top: 10px; font-size: 1.15rem; font-weight: 800; color: var(--forest); }
+.hm-fp-price small { font-size: .78rem; font-weight: 500; color: var(--muted); }
+
+/* ===== Tombol aksi kartu ===== */
+.hm-fp-actions { display: flex; gap: 8px; margin-top: 12px; }
+.hm-fp-actions .btn { flex: 1; padding: 10px 12px; font-size: .84rem; }
+.hm-fp-add.is-done { background: var(--success); border-color: var(--success); color: var(--white); }
+
+/* ===== Responsive ===== */
+@media (max-width: 1080px) { .hm-fp-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 820px) { .hm-fp-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
+@media (max-width: 520px) {
+  .hm-fp-grid { gap: 12px; }
+  .hm-fp-body { padding: 14px 12px 16px; }
+  .hm-fp-actions { flex-direction: column; }
+  .hm-fp-name { font-size: .92rem; }
+}
