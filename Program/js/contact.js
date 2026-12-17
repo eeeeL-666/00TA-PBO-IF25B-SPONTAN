@@ -37,3 +37,24 @@
       document.getElementById('ct-success').hidden = false;
       LO.toast('Pesan berhasil dikirim', 'success');
     });
+
+    // Penghitung karakter
+    var area = form.elements.message;
+    var counter = document.getElementById('ct-counter');
+    area.addEventListener('input', function () {
+      counter.textContent = area.value.length + ' / ' + MAX;
+      counter.classList.toggle('is-over', area.value.length > MAX);
+    });
+
+    document.getElementById('ct-again').addEventListener('click', function () {
+      form.reset();
+      ctl.reset();
+      counter.textContent = '0 / ' + MAX;
+      document.getElementById('ct-success').hidden = true;
+      form.hidden = false;
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
