@@ -33,3 +33,11 @@
 .cr-qty input { width: 48px; border: 0; text-align: center; font-weight: 700; padding: 8px 0; background: transparent; -moz-appearance: textfield; }
 .cr-qty input::-webkit-outer-spin-button, .cr-qty input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .cr-qty input:focus { outline: none; }
+
+/* ===== Total baris & hapus ===== */
+.cr-line { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; min-width: 120px; }
+.cr-line strong { font-size: 1.1rem; font-weight: 800; color: var(--forest); }
+.cr-remove { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border: 0; border-radius: 6px; background: none; font-size: .8rem; font-weight: 600; color: var(--muted); transition: all .2s; }
+.cr-remove svg { width: 15px; height: 15px; }
+.cr-remove:hover { color: var(--danger); background: #FBEAE7; }
+.cr-remove.is-armed { color: var(--white); background: var(--danger); }
