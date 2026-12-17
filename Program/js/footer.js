@@ -59,3 +59,35 @@
         '</div></div>' +
       '</footer>';
   }
+
+    // [Validasi newsletter sederhana
+  function initNewsletter() {
+    var form = document.getElementById('ft-news');
+    var msg = document.getElementById('ft-news-msg');
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var input = document.getElementById('ft-news-email');
+      var value = input.value.trim();
+      var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+      msg.className = 'ft-news-msg ' + (ok ? 'is-ok' : 'is-bad');
+      if (!ok) {
+        msg.textContent = value ? 'Format email belum benar.' : 'Email wajib diisi.';
+        input.focus();
+        return;
+      }
+      LO.storage.set('longoutdoor_newsletter', value);
+      msg.textContent = 'Terima kasih! ' + value + ' sudah terdaftar.';
+      form.reset();
+      LO.toast('Berhasil berlangganan newsletter', 'success');
+    });
+  }
+
+  function init() {
+    render();
+    initNewsletter();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
