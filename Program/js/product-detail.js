@@ -112,3 +112,26 @@
         '<h2>Spesifikasi</h2>' + specsHtml(p.specs) +
       '</div>';
   }
+
+// Galeri: thumbnail, tombol panah, keyboard
+  var galleryIndex = 0;
+  function showImage(i) {
+    var n = product.images.length;
+    galleryIndex = (i + n) % n;
+    var main = document.getElementById('pd-main-img');
+    main.classList.add('is-swap');
+    setTimeout(function () {
+      main.src = LO.url(product.images[galleryIndex]);
+      main.classList.remove('is-swap');
+    }, 120);
+    LO.qsa('.pd-thumb').forEach(function (t, k) { t.classList.toggle('is-active', k === galleryIndex); });
+  }
+  function bindGallery() {
+    document.getElementById('pd-thumbs').addEventListener('click', function (e) {
+      var b = e.target.closest('.pd-thumb');
+      if (b) showImage(parseInt(b.getAttribute('data-i'), 10));
+    });
+    LO.qsa('.pd-nav').forEach(function (b) {
+      b.addEventListener('click', function () { showImage(galleryIndex + parseInt(b.getAttribute('data-dir'), 10)); });
+    });
+  }
