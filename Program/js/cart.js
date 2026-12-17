@@ -87,3 +87,9 @@
       items = [];
       save();
     },
+
+    // Samakan periode sewa semua item (dipakai checkout)
+    setPeriodAll: function (start, end) {
+      items.forEach(function (it) { it.start = start; it.end = end; });
+      save();
+    },
