@@ -1,0 +1,8 @@
+/* ===== Layout ===== */
+.cr-layout { display: grid; grid-template-columns: 1fr 360px; gap: 32px; align-items: start; }
+.cr-layout[hidden], .cr-empty[hidden] { display: none; }
+.cr-list-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.cr-list-head h2 { font-size: 1.2rem; font-weight: 800; }
+.cr-clear { padding: 6px 4px; border: 0; background: none; font-size: .85rem; font-weight: 600; color: var(--danger); text-decoration: underline; text-underline-offset: 3px; }
+.cr-continue { display: inline-block; margin-top: 22px; font-weight: 700; color: var(--forest); }
+.cr-continue:hover { color: var(--orange-dark); }
