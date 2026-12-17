@@ -80,3 +80,20 @@
 .pd-related[hidden] { display: none; }
 .pd-related h2 { margin-bottom: 24px; font-size: 1.6rem; font-weight: 800; }
 .pd-related-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+/* ===== Responsive detail ===== */
+@media (max-width: 1000px) {
+  .pd-grid { grid-template-columns: 1fr; gap: 32px; }
+  .pd-gallery { position: static; }
+  .pd-related-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .pd-rent { padding: 18px; }
+  .pd-rent-row { grid-template-columns: 1fr; }
+  .pd-tabs { padding: 20px 16px; }
+  .pd-specs th, .pd-specs td { display: block; width: 100%; padding: 8px 12px; border: 0; }
+  .pd-specs th { padding-bottom: 0; font-size: .8rem; }
+  .pd-specs tr { border-bottom: 1px solid var(--line); }
+  .pd-related-grid { gap: 12px; }
+  .pd-nav { opacity: 1; width: 36px; height: 36px; }
+}
