@@ -22,3 +22,38 @@
       '</div>' +
     '</article>';
   }
+
+    // Tambah cepat: 1 unit, mulai besok selama 2 hari
+  function quickAdd(btn) {
+    if (!LO.cart) { LO.toast('Keranjang belum siap, muat ulang halaman.', 'error'); return; }
+    var id = btn.getAttribute('data-id');
+    var start = LO.addDays(LO.todayISO(), 1);
+    var end = LO.addDays(start, 2);
+    var res = LO.cart.add(id, 1, start, end);
+    if (!res.ok) { LO.toast(res.message, 'error'); return; }
+    var p = LO.getProduct(id);
+    LO.toast(p.name + ' masuk keranjang (2 hari, mulai ' + LO.formatDate(start) + ')', 'success');
+    btn.classList.add('is-done');
+    btn.innerHTML = LO.icons.check + 'Ditambah';
+    setTimeout(function () {
+      btn.classList.remove('is-done');
+      btn.innerHTML = LO.icons.cart + 'Sewa';
+    }, 1600);
+  }
+
+  function init() {
+    var grid = document.getElementById('hm-fp-grid');
+    if (!grid || !LO.featuredProducts) return;
+    var list = LO.featuredProducts().slice(0, 8);
+    grid.innerHTML = list.map(card).join('');
+    grid.addEventListener('click', function (e) {
+      var btn = e.target.closest('.hm-fp-add');
+      if (btn) quickAdd(btn);
+    });
+    if (LO.observeReveal) LO.observeReveal(grid);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
