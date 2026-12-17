@@ -21,3 +21,8 @@
 .hm-fp-rate { display: flex; align-items: center; gap: 8px; font-size: .8rem; color: var(--muted); }
 .hm-fp-price { margin-top: auto; padding-top: 10px; font-size: 1.15rem; font-weight: 800; color: var(--forest); }
 .hm-fp-price small { font-size: .78rem; font-weight: 500; color: var(--muted); }
+
+/* ===== Tombol aksi kartu ===== */
+.hm-fp-actions { display: flex; gap: 8px; margin-top: 12px; }
+.hm-fp-actions .btn { flex: 1; padding: 10px 12px; font-size: .84rem; }
+.hm-fp-add.is-done { background: var(--success); border-color: var(--success); color: var(--white); }
