@@ -26,169 +26,240 @@
 
 <body>
 
-  <div id="site-navbar"></div>
+    <div id="site-navbar"></div>
 
-  <main id="main">
+    <main id="main">
 
-    <!-- Hero section -->
-    <section class="hm-hero" aria-labelledby="hero-title">
-      <div class="container hm-hero-inner">
-        <div class="hm-hero-copy">
-          <span class="eyebrow">Rental Perlengkapan Outdoor</span>
-          <h1 id="hero-title">Siap Mendaki, <span>Tanpa Perlu Membeli</span></h1>
-          <p>Sewa tenda, carrier, sleeping bag, dan semua perlengkapan camping berkualitas. Bersih, terawat, dan harga
-            per hari yang bersahabat.</p>
-          <!-- Tombol CTA hero -->
-          <div class="hm-hero-cta">
-            <a class="btn btn-primary" href="pages/catalog.html">Mulai Sewa Sekarang</a>
-            <a class="btn btn-ghost-light" href="#kategori">Lihat Kategori</a>
-          </div>
-          <!-- Statistik hero -->
-          <dl class="hm-hero-stats">
-            <div>
-              <dt>Produk Tersedia</dt>F
-              <dd><span data-count="18">18</span>+</dd>
+        <!-- Hero section -->
+        <section class="hm-hero" aria-labelledby="hero-title">
+            <div class="container hm-hero-inner">
+                <div class="hm-hero-copy">
+                    <span class="eyebrow">Rental Perlengkapan Outdoor</span>
+                    <h1 id="hero-title">Siap Mendaki, <span>Tanpa Perlu Membeli</span></h1>
+                    <p>Sewa tenda, carrier, sleeping bag, dan semua perlengkapan camping berkualitas. Bersih, terawat,
+                        dan harga
+                        per hari yang bersahabat.</p>
+                    <!-- Tombol CTA hero -->
+                    <div class="hm-hero-cta">
+                        <a class="btn btn-primary" href="pages/catalog.html">Mulai Sewa Sekarang</a>
+                        <a class="btn btn-ghost-light" href="#kategori">Lihat Kategori</a>
+                    </div>
+                    <!-- Statistik hero -->
+                    <dl class="hm-hero-stats">
+                        <div>
+                            <dt>Produk Tersedia</dt>F
+                            <dd><span data-count="18">18</span>+</dd>
+                        </div>
+                        <div>
+                            <dt>Penyewa Puas</dt>
+                            <dd><span data-count="1200">1.200</span>+</dd>
+                        </div>
+                        <div>
+                            <dt>Rating Rata-rata</dt>
+                            <dd>4,8<small>/5</small></dd>
+                        </div>
+                    </dl>
+                </div>
+                <!-- Ilustrasi hero -->
+                <div class="hm-hero-visual" aria-hidden="true">
+                    <img src="assets/images/hero-illustration.svg" alt="" width="1000" height="1000">
+                    <div class="hm-chip hm-chip--a">
+                        <span class="hm-chip-ico" id="chip-ico-1"></span>
+                        <div><strong>Gratis Cek Kondisi</strong><small>Sebelum barang diambil</small></div>
+                    </div>
+                    <div class="hm-chip hm-chip--b">
+                        <span class="hm-chip-ico" id="chip-ico-2"></span>
+                        <div><strong>Mulai Rp 10.000</strong><small>per hari</small></div>
+                    </div>
+                </div>
             </div>
-            <div>
-              <dt>Penyewa Puas</dt>
-              <dd><span data-count="1200">1.200</span>+</dd>
-            </div>
-            <div>
-              <dt>Rating Rata-rata</dt>
-              <dd>4,8<small>/5</small></dd>
-            </div>
-          </dl>
-        </div>
-        <!-- Ilustrasi hero -->
-        <div class="hm-hero-visual" aria-hidden="true">
-          <img src="assets/images/hero-illustration.svg" alt="" width="1000" height="1000">
-          <div class="hm-chip hm-chip--a">
-            <span class="hm-chip-ico" id="chip-ico-1"></span>
-            <div><strong>Gratis Cek Kondisi</strong><small>Sebelum barang diambil</small></div>
-          </div>
-          <div class="hm-chip hm-chip--b">
-            <span class="hm-chip-ico" id="chip-ico-2"></span>
-            <div><strong>Mulai Rp 10.000</strong><small>per hari</small></div>
-          </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <!-- Kategori unggulan -->
-    <section class="section" id="kategori" aria-labelledby="cat-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Kategori</span>
-          <h2 id="cat-title">Semua yang Kamu Butuhkan di Alam</h2>
-          <p>Pilih kategori untuk melihat perlengkapan yang tersedia untuk disewa.</p>
-        </div>
-        <div class="hm-cat-grid" id="hm-cat-grid">
-          <a class="hm-cat reveal" href="pages/catalog.html?category=tenda" data-cat="tenda">
-            <img src="assets/images/categories/tenda.svg" alt="" loading="lazy">
-            <div class="hm-cat-body">
-              <h3>Tenda</h3><span><b data-cat-count>3</b> produk</span>
+        <!-- Kategori unggulan -->
+        <section class="section" id="kategori" aria-labelledby="cat-title">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">Kategori</span>
+                    <h2 id="cat-title">Semua yang Kamu Butuhkan di Alam</h2>
+                    <p>Pilih kategori untuk melihat perlengkapan yang tersedia untuk disewa.</p>
+                </div>
+                <div class="hm-cat-grid" id="hm-cat-grid">
+                    <a class="hm-cat reveal" href="pages/catalog.html?category=tenda" data-cat="tenda">
+                        <img src="assets/images/categories/tenda.svg" alt="" loading="lazy">
+                        <div class="hm-cat-body">
+                            <h3>Tenda</h3><span><b data-cat-count>3</b> produk</span>
+                        </div>
+                    </a>
+                    <a class="hm-cat reveal" href="pages/catalog.html?category=tas-carrier" data-cat="tas-carrier">
+                        <img src="assets/images/categories/tas-carrier.svg" alt="" loading="lazy">
+                        <div class="hm-cat-body">
+                            <h3>Tas &amp; Carrier</h3><span><b data-cat-count>3</b> produk</span>
+                        </div>
+                    </a>
+                    <a class="hm-cat reveal" href="pages/catalog.html?category=perlengkapan-tidur"
+                        data-cat="perlengkapan-tidur">
+                        <img src="assets/images/categories/perlengkapan-tidur.svg" alt="" loading="lazy">
+                        <div class="hm-cat-body">
+                            <h3>Perlengkapan Tidur</h3><span><b data-cat-count>3</b> produk</span>
+                        </div>
+                    </a>
+                    <a class="hm-cat reveal" href="pages/catalog.html?category=alat-masak" data-cat="alat-masak">
+                        <img src="assets/images/categories/alat-masak.svg" alt="" loading="lazy">
+                        <div class="hm-cat-body">
+                            <h3>Alat Masak</h3><span><b data-cat-count>3</b> produk</span>
+                        </div>
+                    </a>
+                    <a class="hm-cat reveal" href="pages/catalog.html?category=penerangan" data-cat="penerangan">
+                        <img src="assets/images/categories/penerangan.svg" alt="" loading="lazy">
+                        <div class="hm-cat-body">
+                            <h3>Penerangan</h3><span><b data-cat-count>3</b> produk</span>
+                        </div>
+                    </a>
+                    <a class="hm-cat reveal" href="pages/catalog.html?category=aksesori" data-cat="aksesori">
+                        <img src="assets/images/categories/aksesori.svg" alt="" loading="lazy">
+                        <div class="hm-cat-body">
+                            <h3>Aksesori</h3><span><b data-cat-count>3</b> produk</span>
+                        </div>
+                    </a>
+                </div>
             </div>
-          </a>
-          <a class="hm-cat reveal" href="pages/catalog.html?category=tas-carrier" data-cat="tas-carrier">
-            <img src="assets/images/categories/tas-carrier.svg" alt="" loading="lazy">
-            <div class="hm-cat-body">
-              <h3>Tas &amp; Carrier</h3><span><b data-cat-count>3</b> produk</span>
-            </div>
-          </a>
-          <a class="hm-cat reveal" href="pages/catalog.html?category=perlengkapan-tidur" data-cat="perlengkapan-tidur">
-            <img src="assets/images/categories/perlengkapan-tidur.svg" alt="" loading="lazy">
-            <div class="hm-cat-body">
-              <h3>Perlengkapan Tidur</h3><span><b data-cat-count>3</b> produk</span>
-            </div>
-          </a>
-          <a class="hm-cat reveal" href="pages/catalog.html?category=alat-masak" data-cat="alat-masak">
-            <img src="assets/images/categories/alat-masak.svg" alt="" loading="lazy">
-            <div class="hm-cat-body">
-              <h3>Alat Masak</h3><span><b data-cat-count>3</b> produk</span>
-            </div>
-          </a>
-          <a class="hm-cat reveal" href="pages/catalog.html?category=penerangan" data-cat="penerangan">
-            <img src="assets/images/categories/penerangan.svg" alt="" loading="lazy">
-            <div class="hm-cat-body">
-              <h3>Penerangan</h3><span><b data-cat-count>3</b> produk</span>
-            </div>
-          </a>
-          <a class="hm-cat reveal" href="pages/catalog.html?category=aksesori" data-cat="aksesori">
-            <img src="assets/images/categories/aksesori.svg" alt="" loading="lazy">
-            <div class="hm-cat-body">
-              <h3>Aksesori</h3><span><b data-cat-count>3</b> produk</span>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
+        </section>
 
         <!-- Produk unggulan -->
-    <section class="section section--white" aria-labelledby="fp-title">
-      <div class="container">
-        <div class="hm-fp-head reveal">
-          <div class="section-head">
-            <span class="eyebrow">Pilihan Terbaik</span>
-            <h2 id="fp-title">Produk Unggulan</h2>
-            <p>Paling sering disewa oleh para pendaki dan camper.</p>
-          </div>
-          <a class="btn btn-outline" href="pages/catalog.html">Lihat Semua Produk</a>
-        </div>
-        <!-- Diisi oleh featured-products.js -->
-        <div class="hm-fp-grid" id="hm-fp-grid" aria-live="polite"></div>
-      </div>
-    </section>
+        <section class="section section--white" aria-labelledby="fp-title">
+            <div class="container">
+                <div class="hm-fp-head reveal">
+                    <div class="section-head">
+                        <span class="eyebrow">Pilihan Terbaik</span>
+                        <h2 id="fp-title">Produk Unggulan</h2>
+                        <p>Paling sering disewa oleh para pendaki dan camper.</p>
+                    </div>
+                    <a class="btn btn-outline" href="pages/catalog.html">Lihat Semua Produk</a>
+                </div>
+                <!-- Diisi oleh featured-products.js -->
+                <div class="hm-fp-grid" id="hm-fp-grid" aria-live="polite"></div>
+            </div>
+        </section>
 
-    <!-- Banner promosi -->
-    <section class="section--tight" aria-label="Promo">
-      <div class="container">
-        <div class="hm-promo reveal">
-          <div class="hm-promo-copy">
-            <span class="badge">Paket Weekend</span>
-            <h2>Sewa 3 Hari atau Lebih? Lengkapi Satu Paket Sekaligus</h2>
-            <p>Tenda, carrier, sleeping bag, dan lentera bisa dipesan dalam satu keranjang dengan tanggal yang sama.
-              Praktis dan tidak ribet.</p>
-            <a class="btn btn-primary" href="pages/catalog.html">Susun Paketmu</a>
-          </div>
-        </div>
-      </div>
-    </section>
+        <!-- Banner promosi -->
+        <section class="section--tight" aria-label="Promo">
+            <div class="container">
+                <div class="hm-promo reveal">
+                    <div class="hm-promo-copy">
+                        <span class="badge">Paket Weekend</span>
+                        <h2>Sewa 3 Hari atau Lebih? Lengkapi Satu Paket Sekaligus</h2>
+                        <p>Tenda, carrier, sleeping bag, dan lentera bisa dipesan dalam satu keranjang dengan tanggal
+                            yang sama.
+                            Praktis dan tidak ribet.</p>
+                        <a class="btn btn-primary" href="pages/catalog.html">Susun Paketmu</a>
+                    </div>
+                </div>
+            </div>
+        </section>
 
         <!-- Why choose us -->
-    <section class="section" aria-labelledby="why-title">
-      <div class="container">
-        <div class="section-head section-head--center reveal">
-          <span class="eyebrow">Kenapa LongOutdoor</span>
-          <h2 id="why-title">Petualangan Aman, Perlengkapan Terpercaya</h2>
-          <p>Kami memastikan setiap barang siap pakai sebelum sampai ke tanganmu.</p>
-        </div>
-        <div class="hm-why-grid">
-          <article class="hm-why reveal">
-            <span class="hm-why-ico" data-icon="shield"></span>
-            <h3>Kualitas Terjamin</h3>
-            <p>Semua perlengkapan diperiksa dan dibersihkan setelah dipakai.</p>
-          </article>
-          <article class="hm-why reveal">
-            <span class="hm-why-ico" data-icon="tag"></span>
-            <h3>Harga Transparan</h3>
-            <p>Tarif per hari yang jelas, tanpa biaya tersembunyi.</p>
-          </article>
-          <article class="hm-why reveal">
-            <span class="hm-why-ico" data-icon="truck"></span>
-            <h3>Ambil atau Antar</h3>
-            <p>Ambil di basecamp kami atau minta pengantaran ke lokasi.</p>
-          </article>
-          <article class="hm-why reveal">
-            <span class="hm-why-ico" data-icon="support"></span>
-            <h3>Bantuan Ramah</h3>
-            <p>Bingung memilih ukuran? Tim kami siap memberi saran.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-    </section>
-    
+        <section class="section" aria-labelledby="why-title">
+            <div class="container">
+                <div class="section-head section-head--center reveal">
+                    <span class="eyebrow">Kenapa LongOutdoor</span>
+                    <h2 id="why-title">Petualangan Aman, Perlengkapan Terpercaya</h2>
+                    <p>Kami memastikan setiap barang siap pakai sebelum sampai ke tanganmu.</p>
+                </div>
+                <div class="hm-why-grid">
+                    <article class="hm-why reveal">
+                        <span class="hm-why-ico" data-icon="shield"></span>
+                        <h3>Kualitas Terjamin</h3>
+                        <p>Semua perlengkapan diperiksa dan dibersihkan setelah dipakai.</p>
+                    </article>
+                    <article class="hm-why reveal">
+                        <span class="hm-why-ico" data-icon="tag"></span>
+                        <h3>Harga Transparan</h3>
+                        <p>Tarif per hari yang jelas, tanpa biaya tersembunyi.</p>
+                    </article>
+                    <article class="hm-why reveal">
+                        <span class="hm-why-ico" data-icon="truck"></span>
+                        <h3>Ambil atau Antar</h3>
+                        <p>Ambil di basecamp kami atau minta pengantaran ke lokasi.</p>
+                    </article>
+                    <article class="hm-why reveal">
+                        <span class="hm-why-ico" data-icon="support"></span>
+                        <h3>Bantuan Ramah</h3>
+                        <p>Bingung memilih ukuran? Tim kami siap memberi saran.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
 
+        <!-- Testimoni -->
+        <section class="section section--white" aria-labelledby="tm-title">
+            <div class="container">
+                <div class="section-head section-head--center reveal">
+                    <span class="eyebrow">Testimoni</span>
+                    <h2 id="tm-title">Kata Mereka yang Sudah Menyewa</h2>
+                </div>
+                <div class="hm-tm reveal" id="hm-tm">
+                    <div class="hm-tm-viewport">
+                        <div class="hm-tm-track" id="hm-tm-track">
+                            <figure class="hm-tm-slide">
+                                <div class="hm-tm-stars" data-stars="5"></div>
+                                <blockquote>Tenda dan sleeping bag-nya bersih dan wangi, rasanya seperti baru. Pendakian
+                                    Pesagi jadi
+                                    tenang karena perlengkapan tidak mengecewakan.</blockquote>
+                                <figcaption><span class="hm-avatar">RA</span>
+                                    <div><strong>Rafi Anggara</strong><small>Pendaki, Bandar Lampung</small></div>
+                                </figcaption>
+                            </figure>
+                            <figure class="hm-tm-slide">
+                                <div class="hm-tm-stars" data-stars="5"></div>
+                                <blockquote>Proses sewanya gampang, tinggal pilih tanggal lalu checkout. Carrier 60L-nya
+                                    nyaman dipakai
+                                    tiga hari berturut-turut.</blockquote>
+                                <figcaption><span class="hm-avatar">SN</span>
+                                    <div><strong>Siti Nurhaliza</strong><small>Mahasiswa, Metro</small></div>
+                                </figcaption>
+                            </figure>
+                            <figure class="hm-tm-slide">
+                                <div class="hm-tm-stars" data-stars="4"></div>
+                                <blockquote>Cocok buat camping keluarga. Tenda 6P luas banget, anak-anak betah. Adminnya
+                                    juga sabar
+                                    menjawab pertanyaan kami.</blockquote>
+                                <figcaption><span class="hm-avatar">BP</span>
+                                    <div><strong>Budi Prasetyo</strong><small>Camping keluarga, Kotabumi</small></div>
+                                </figcaption>
+                            </figure>
+                            <figure class="hm-tm-slide">
+                                <div class="hm-tm-stars" data-stars="5"></div>
+                                <blockquote>Harga per harinya masuk akal buat anak kos. Headlamp dan trekking pole-nya
+                                    sangat membantu
+                                    saat summit malam.</blockquote>
+                                <figcaption><span class="hm-avatar">DW</span>
+                                    <div><strong>Dewi Wulandari</strong><small>Komunitas pecinta alam</small></div>
+                                </figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                    <div class="hm-tm-controls">
+                        <button class="hm-tm-btn" id="hm-tm-prev" type="button"
+                            aria-label="Testimoni sebelumnya">‹</button>
+                        <div class="hm-tm-dots" id="hm-tm-dots" role="tablist" aria-label="Pilih testimoni"></div>
+                        <button class="hm-tm-btn" id="hm-tm-next" type="button"
+                            aria-label="Testimoni berikutnya">›</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/cart-store.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/footer.js"></script>
+    <script src="js/categories.js"></script>
+    <script src="js/featured-products.js"></script>
+    <script src="js/home.js"></script>
 </body>
 
 </html>
