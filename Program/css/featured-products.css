@@ -1,0 +1,5 @@
+/* ===== Layout section ===== */
+.hm-fp-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 8px; }
+.hm-fp-head .section-head { margin-bottom: 36px; }
+.hm-fp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+
