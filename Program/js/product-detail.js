@@ -87,3 +87,22 @@
                   '<input id="pd-qty" type="number" min="1" max="' + p.stock + '" value="1" inputmode="numeric" aria-label="Jumlah unit">' +
                   '<button type="button" id="pd-plus" aria-label="Tambah jumlah">' + LO.icons.plus + '</button>' +
                 '</div></div>' +
+
+                // Estimasi harga langsung
+              '<div class="pd-estimate" aria-live="polite">' +
+                '<span class="pd-estimate-label" id="pd-estimate-days"></span>' +
+                '<strong id="pd-estimate-total"></strong>' +
+              '</div>' +
+            '</div>' +
+            '<button class="btn btn-primary btn-block pd-add" id="pd-add" type="submit"' + (p.stock <= 0 ? ' disabled' : '') + '>' +
+              LO.icons.cart + ' Tambah ke Keranjang</button>' +
+            '<a class="pd-go-cart" id="pd-go-cart" href="cart.html" hidden>Lihat keranjang ' + LO.icons.arrow + '</a>' +
+          '</form>' +
+
+          '<ul class="pd-perks">' +
+            '<li>' + LO.icons.shield + '<span>Barang dicek &amp; dibersihkan</span></li>' +
+            '<li>' + LO.icons.truck + '<span>Ambil atau antar</span></li>' +
+            '<li>' + LO.icons.support + '<span>Bantuan pemilihan</span></li>' +
+          '</ul>' +
+        '</div>' +
+      '</div>' +
