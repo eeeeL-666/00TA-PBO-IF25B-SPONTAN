@@ -1,0 +1,15 @@
+/* ===== Profil ===== */
+.ab-profile { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.ab-media { position: relative; }
+.ab-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 28px; box-shadow: var(--shadow); border: 1px solid var(--line); }
+.ab-stat { position: absolute; right: -16px; bottom: -22px; padding: 16px 24px; background: var(--forest); color: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); }
+.ab-stat strong { display: block; font-size: 1.8rem; font-weight: 800; color: var(--orange); line-height: 1.1; }
+.ab-stat span { font-size: .8rem; color: rgba(255, 255, 255, .8); }
+.ab-copy h2 { margin-bottom: 16px; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; }
+.ab-copy p { margin-bottom: 14px; color: #4A524D; }
+.ab-points { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+.ab-points li { position: relative; padding-left: 30px; font-weight: 600; }
+.ab-points li::before {
+  content: "✓"; position: absolute; left: 0; top: 1px; display: grid; place-items: center; width: 22px; height: 22px;
+  border-radius: 50%; background: var(--forest); color: var(--white); font-size: .72rem; font-weight: 800;
+}
