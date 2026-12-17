@@ -34,7 +34,7 @@
     <section class="section">
       <div class="container ct-layout">
 
-        <!-- Informasi kontak (data contoh) -->
+        <!-- Informasi kontak -->
         <div class="ct-info">
           <h2>Informasi Kontak</h2>
           <ul class="ct-cards">
@@ -52,3 +52,68 @@
             <details><summary>Bagaimana jika barang rusak?</summary><p>Hubungi kami segera. Kerusakan ringan akibat pemakaian wajar tidak dikenakan biaya.</p></details>
           </div>
         </div>
+
+        <!-- Form kontak -->
+        <div class="ct-formwrap">
+          <form class="ct-form" id="ct-form" novalidate>
+            <h2>Kirim Pesan</h2>
+            <div class="ct-grid">
+              <div class="field">
+                <label for="ct-name">Nama <span class="req">*</span></label>
+                <input class="input" id="ct-name" name="name" type="text" autocomplete="name" placeholder="Nama kamu">
+                <span class="field-error" role="alert"></span>
+              </div>
+              <div class="field">
+                <label for="ct-email">Email <span class="req">*</span></label>
+                <input class="input" id="ct-email" name="email" type="email" autocomplete="email" placeholder="nama@email.com">
+                <span class="field-error" role="alert"></span>
+              </div>
+              <div class="field">
+                <label for="ct-phone">Telepon (opsional)</label>
+                <input class="input" id="ct-phone" name="phone" type="tel" autocomplete="tel" placeholder="081234567890">
+                <span class="field-error" role="alert"></span>
+              </div>
+              <div class="field">
+                <label for="ct-subject">Topik <span class="req">*</span></label>
+                <select class="select" id="ct-subject" name="subject">
+                  <option value="">Pilih topik</option>
+                  <option>Ketersediaan barang</option>
+                  <option>Cara pemesanan</option>
+                  <option>Pengantaran</option>
+                  <option>Kerja sama</option>
+                  <option>Lainnya</option>
+                </select>
+                <span class="field-error" role="alert"></span>
+              </div>
+              <div class="field ct-span2">
+                <label for="ct-message">Pesan <span class="req">*</span></label>
+                <textarea class="textarea" id="ct-message" name="message" rows="5" placeholder="Tulis pertanyaan atau kebutuhanmu…"></textarea>
+                <span class="ct-counter" id="ct-counter">0 / 500</span>
+                <span class="field-error" role="alert"></span>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit">Kirim Pesan</button>
+          </form>
+
+          <div class="ct-success" id="ct-success" hidden aria-live="polite">
+            <div class="ct-success-ico" id="ct-success-ico"></div>
+            <h2>Pesan Terkirim!</h2>
+            <p id="ct-success-text">Terima kasih. Kami akan membalas secepatnya.</p>
+            <button class="btn btn-outline" id="ct-again" type="button">Kirim Pesan Lain</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../js/utils.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/cart-store.js"></script>
+  <script src="../js/navbar.js"></script>
+  <script src="../js/footer.js"></script>
+  <script src="../js/validators.js"></script>
+  <script src="../js/contact.js"></script>
+</body>
+</html>
