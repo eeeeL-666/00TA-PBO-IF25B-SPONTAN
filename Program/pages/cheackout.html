@@ -37,3 +37,79 @@
       <div class="container">
 
         <div class="co-layout" id="co-layout">
+
+         <!-- Form penyewa -->
+          <form class="co-form" id="co-form" novalidate>
+            <fieldset class="co-card">
+              <legend>Data Penyewa</legend>
+              <div class="co-grid">
+                <div class="field co-span2">
+                  <label for="co-name">Nama lengkap <span class="req">*</span></label>
+                  <input class="input" id="co-name" name="name" type="text" autocomplete="name" placeholder="Sesuai KTP / kartu pelajar">
+                  <span class="field-error" role="alert"></span>
+                </div>
+                <div class="field">
+                  <label for="co-email">Email <span class="req">*</span></label>
+                  <input class="input" id="co-email" name="email" type="email" autocomplete="email" placeholder="nama@email.com">
+                  <span class="field-error" role="alert"></span>
+                </div>
+                <div class="field">
+                  <label for="co-phone">Nomor telepon / WhatsApp <span class="req">*</span></label>
+                  <input class="input" id="co-phone" name="phone" type="tel" autocomplete="tel" placeholder="081234567890">
+                  <span class="field-error" role="alert"></span>
+                </div>
+                <div class="field co-span2">
+                  <label for="co-address">Alamat lengkap <span class="req">*</span></label>
+                  <textarea class="textarea" id="co-address" name="address" rows="3" placeholder="Nama jalan, nomor rumah, kelurahan, kecamatan, kota"></textarea>
+                  <span class="field-error" role="alert"></span>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="co-card">
+              <legend>Periode &amp; Pengambilan</legend>
+              <div class="co-grid">
+                <div class="field">
+                  <label for="co-start">Tanggal mulai sewa <span class="req">*</span></label>
+                  <input class="input" id="co-start" name="start" type="date">
+                  <span class="field-error" role="alert"></span>
+                </div>
+                <div class="field">
+                  <label for="co-end">Tanggal kembali <span class="req">*</span></label>
+                  <input class="input" id="co-end" name="end" type="date">
+                  <span class="field-error" role="alert"></span>
+                </div>
+                <p class="field-hint co-span2">Periode ini berlaku untuk semua barang di keranjang. Total harga ikut berubah otomatis.</p>
+                <div class="field">
+                  <label for="co-method">Metode pengambilan <span class="req">*</span></label>
+                  <select class="select" id="co-method" name="method">
+                    <option value="">Pilih metode</option>
+                    <option value="ambil">Ambil di basecamp</option>
+                    <option value="antar">Diantar ke alamat</option>
+                  </select>
+                  <span class="field-error" role="alert"></span>
+                </div>
+                <div class="field">
+                  <label for="co-payment">Metode pembayaran <span class="req">*</span></label>
+                  <select class="select" id="co-payment" name="payment">
+                    <option value="">Pilih pembayaran</option>
+                    <option value="transfer">Transfer bank</option>
+                    <option value="qris">QRIS</option>
+                    <option value="cod">Bayar saat ambil</option>
+                  </select>
+                  <span class="field-error" role="alert"></span>
+                </div>
+                <div class="field co-span2">
+                  <label for="co-note">Catatan (opsional)</label>
+                  <textarea class="textarea" id="co-note" name="note" rows="2" placeholder="Mis. jam pengambilan atau permintaan khusus"></textarea>
+                  <span class="field-error" role="alert"></span>
+                </div>
+              </div>
+              <div class="field co-agree">
+                <label class="co-check"><input type="checkbox" id="co-agree" name="agree"><span>Saya setuju dengan syarat sewa: barang dikembalikan tepat waktu dan dalam kondisi baik.</span></label>
+                <span class="field-error" role="alert"></span>
+              </div>
+            </fieldset>
+
+            <button class="btn btn-primary btn-block co-submit" type="submit">Buat Pesanan</button>
+          </form>
