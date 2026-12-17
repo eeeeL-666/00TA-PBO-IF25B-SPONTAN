@@ -74,3 +74,9 @@
 .pd-missing-ico svg { width: 34px; height: 34px; }
 .pd-missing h1 { font-size: 1.6rem; font-weight: 800; }
 .pd-missing p { margin: 10px 0 24px; color: var(--muted); }
+
+/* ===== Produk terkait ===== */
+.pd-related { margin-top: 64px; }
+.pd-related[hidden] { display: none; }
+.pd-related h2 { margin-bottom: 24px; font-size: 1.6rem; font-weight: 800; }
+.pd-related-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
