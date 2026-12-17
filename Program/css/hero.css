@@ -45,3 +45,20 @@
 .hm-chip--b { right: -14px; top: 44px; animation-delay: -2.5s; }
 .hm-chip--b .hm-chip-ico { background: #F6E3CF; color: var(--orange-dark); }
 @keyframes hmFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+
+/* ===== Responsive hero ===== */
+@media (max-width: 960px) {
+  .hm-hero-inner { grid-template-columns: 1fr; min-height: 0; padding: 48px 0 56px; gap: 40px; }
+  .hm-hero-visual { max-width: 520px; margin-inline: auto; width: 100%; }
+  .hm-chip--a { left: 8px; }
+  .hm-chip--b { right: 8px; }
+}
+@media (max-width: 560px) {
+  .hm-hero-cta .btn { flex: 1 1 100%; }
+  .hm-hero-stats { gap: 22px; }
+  .hm-hero-stats dd { font-size: 1.5rem; }
+  .hm-chip { padding: 9px 14px 9px 9px; }
+  .hm-chip-ico { width: 34px; height: 34px; }
+  .hm-chip--a { bottom: 20px; }
+  .hm-chip--b { top: 20px; }
+}
