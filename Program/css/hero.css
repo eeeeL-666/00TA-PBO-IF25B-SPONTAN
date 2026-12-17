@@ -25,3 +25,23 @@
 .hm-hero-stats dd { margin: 0; font-size: 1.9rem; font-weight: 800; line-height: 1.1; color: var(--white); }
 .hm-hero-stats dd small { font-size: 1rem; font-weight: 600; color: rgba(255, 255, 255, .6); }
 .hm-hero-stats div { display: flex; flex-direction: column; }
+
+/* ===== Visual / ilustrasi ===== */
+.hm-hero-visual { position: relative; }
+.hm-hero-visual > img {
+  width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 28px;
+  box-shadow: var(--shadow-lg); border: 1px solid rgba(255, 255, 255, .12);
+}
+.hm-chip {
+  position: absolute; display: flex; align-items: center; gap: 12px; padding: 12px 18px 12px 12px;
+  background: var(--white); color: var(--dark); border-radius: 16px; box-shadow: var(--shadow);
+  animation: hmFloat 5s ease-in-out infinite;
+}
+.hm-chip strong { display: block; font-size: .9rem; line-height: 1.2; }
+.hm-chip small { color: var(--muted); font-size: .75rem; }
+.hm-chip-ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--sage-light); color: var(--forest); }
+.hm-chip-ico svg { width: 20px; height: 20px; }
+.hm-chip--a { left: -26px; bottom: 56px; }
+.hm-chip--b { right: -14px; top: 44px; animation-delay: -2.5s; }
+.hm-chip--b .hm-chip-ico { background: #F6E3CF; color: var(--orange-dark); }
+@keyframes hmFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
