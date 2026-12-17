@@ -76,3 +76,24 @@
     go(0);
     start();
   }
+
+    // Scroll reveal (IntersectionObserver, aman jika tidak didukung)
+  var io = null;
+  LO.observeReveal = function (scope) {
+    var nodes = LO.qsa('.reveal', scope || document);
+    if (!('IntersectionObserver' in window)) {
+      nodes.forEach(function (n) { n.classList.add('is-visible'); });
+      return;
+    }
+    if (!io) {
+      io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            en.target.classList.add('is-visible');
+            io.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    }
+    nodes.forEach(function (n) { if (!n.classList.contains('is-visible')) io.observe(n); });
+  };
