@@ -1,0 +1,22 @@
+/* ===== Layout ===== */
+.ct-layout { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: start; }
+.ct-info h2, .ct-form h2, .ct-success h2 { margin-bottom: 20px; font-size: 1.5rem; font-weight: 800; }
+
+/* ===== Kartu informasi ===== */
+.ct-cards { display: flex; flex-direction: column; gap: 14px; }
+.ct-card { display: flex; gap: 16px; align-items: flex-start; padding: 18px 20px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); transition: border-color .2s, box-shadow .2s; }
+.ct-card:hover { border-color: var(--sage); box-shadow: var(--shadow-sm); }
+.ct-card > span { display: grid; place-items: center; flex-shrink: 0; width: 46px; height: 46px; border-radius: 14px; background: var(--forest); color: var(--orange); }
+.ct-card svg { width: 22px; height: 22px; }
+.ct-card strong { display: block; font-size: .95rem; }
+.ct-card p { font-size: .9rem; color: var(--muted); }
+.ct-dummy { margin-top: 14px; font-size: .8rem; color: var(--muted); font-style: italic; }
+
+.ct-faq { margin-top: 36px; }
+.ct-faq h3 { margin-bottom: 14px; font-size: 1.15rem; font-weight: 800; }
+.ct-faq details { margin-bottom: 10px; padding: 0 18px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
+.ct-faq summary { padding: 14px 0; font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 10px; }
+.ct-faq summary::-webkit-details-marker { display: none; }
+.ct-faq summary::after { content: "+"; font-size: 1.3rem; line-height: 1; color: var(--orange); transition: transform .2s; }
+.ct-faq details[open] summary::after { transform: rotate(45deg); }
+.ct-faq details p { padding-bottom: 16px; font-size: .92rem; color: var(--muted); }
