@@ -106,3 +106,9 @@
           '</ul>' +
         '</div>' +
       '</div>' +
+
+    // Spesifikasi & deskripsi lengkap
+      '<div class="pd-tabs">' +
+        '<h2>Spesifikasi</h2>' + specsHtml(p.specs) +
+      '</div>';
+  }
