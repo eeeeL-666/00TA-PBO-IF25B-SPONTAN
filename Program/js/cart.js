@@ -25,3 +25,9 @@
       '</div>' +
       '<div class="cr-line">' +
         '<strong>' + LO.formatRupiah(LO.cart.lineTotal(it)) + '</strong>' +
+
+    // Tombol hapus
+        '<button class="cr-remove" type="button" data-act="remove" aria-label="Hapus ' + LO.escapeHtml(p.name) + '">' + LO.icons.trash + '<span>Hapus</span></button>' +
+      '</div>' +
+    '</li>';
+  }
