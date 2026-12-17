@@ -31,3 +31,14 @@
       '</div>' +
     '</li>';
   }
+
+    // Render ulang seluruh halaman dari state
+  function render() {
+    var items = LO.cart.getItems();
+    var empty = items.length === 0;
+    el.layout.hidden = empty;
+    el.empty.hidden = !empty;
+    if (empty) return;
+
+    el.list.innerHTML = items.map(row).join('');
+    el.count.textContent = LO.cart.count();
