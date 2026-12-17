@@ -93,3 +93,22 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .btn-block { width: 100%; }
 .btn[disabled], .btn.is-disabled { opacity: .5; pointer-events: none; 
 }
+
+/* ===== Form base ===== */
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: .88rem; font-weight: 600; color: var(--dark); }
+.field .req { color: var(--danger); }
+.input, .select, .textarea {
+  width: 100%; padding: 12px 14px; background: var(--white);
+  border: 1.5px solid var(--line); border-radius: var(--radius-sm);
+  transition: border-color .2s, box-shadow .2s;
+}
+.textarea { min-height: 130px; resize: vertical; }
+.input:focus, .select:focus, .textarea:focus {
+  outline: none; border-color: var(--forest); box-shadow: 0 0 0 4px rgba(23, 63, 53, .12);
+}
+.field.has-error .input, .field.has-error .select, .field.has-error .textarea { border-color: var(--danger); }
+.field.is-valid .input, .field.is-valid .textarea { border-color: var(--success); }
+.field-error { min-height: 1.1em; font-size: .8rem; font-weight: 500; color: var(--danger); }
+.field-hint { font-size: .8rem; color: var(--muted); }
+
