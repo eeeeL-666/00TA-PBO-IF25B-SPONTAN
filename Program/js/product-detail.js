@@ -135,3 +135,22 @@
       b.addEventListener('click', function () { showImage(galleryIndex + parseInt(b.getAttribute('data-dir'), 10)); });
     });
   }
+
+// Validasi tanggal + estimasi
+  function days() { return Math.max(1, LO.diffDays(start, end)); }
+  function datesValid() {
+    var err = document.getElementById('pd-date-error');
+    var today = LO.todayISO();
+    var msg = '';
+    if (!start || !end) msg = 'Pilih tanggal mulai dan tanggal kembali.';
+    else if (start < today) msg = 'Tanggal mulai tidak boleh sebelum hari ini.';
+    else if (end <= start) msg = 'Tanggal kembali harus setelah tanggal mulai.';
+    err.textContent = msg;
+    return !msg;
+  }
+  function updateEstimate() {
+    var ok = datesValid();
+    var d = ok ? days() : 0;
+    document.getElementById('pd-estimate-days').textContent = ok ? qty + ' unit × ' + d + ' hari' : 'Estimasi total';
+    document.getElementById('pd-estimate-total').textContent = ok ? LO.formatRupiah(product.price * qty * d) : '—';
+  }
