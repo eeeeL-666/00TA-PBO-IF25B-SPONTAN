@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<!-- Struktur halaman checkout -->
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout — LongOutdoor</title>
+  <meta name="description" content="Lengkapi data penyewa untuk menyelesaikan pesanan sewa perlengkapan outdoor.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/navbar.css">
+  <link rel="stylesheet" href="../css/checkout.css">
+  <link rel="stylesheet" href="../css/footer.css">
+</head>
+<body data-page="checkout" data-root="../">
+
+  <div id="site-navbar"></div>
+
+  <main id="main">
+    <section class="page-header">
+      <div class="container">
+        <ol class="breadcrumb" aria-label="Breadcrumb">
+          <li><a href="../index.html">Beranda</a></li>
+          <li><a href="cart.html">Keranjang</a></li>
+          <li aria-current="page">Checkout</li>
+        </ol>
+        <h1>Checkout</h1>
+        <p>Isi data penyewa dengan benar agar pesananmu bisa segera kami proses.</p>
+      </div>
+    </section>
+
+    <section class="section--tight">
+      <div class="container">
+
+        <div class="co-layout" id="co-layout">
+
+         <!-- Form penyewa -->
+          <form class="co-form" id="co-form" novalidate>
+            <fieldset class="co-card">
+              <legend>Data Penyewa</legend>
+              <div class="co-grid">
+                <div class="field co-span2">
+                  <label for="co-name">Nama lengkap <span class="req">*</span></label>
+                  <input class="input" id="co-name" name="name" type="text" autocomplete="name" placeholder="Sesuai KTP / kartu pelajar">
+                  <span class="field-error" role="alert"></span>
+                </div>
+                <div class="field">
+                  <label for="co-email">Email <span class="req">*</span></label>
+                  <input class="input" id="co-email" name="email" type="email" autocomplete="email" placeholder="nama@email.com">
+                  <span class="field-error" role="alert"></span>
+                </div>
+                <div class="field">
+                  <label for="co-phone">Nomor telepon / WhatsApp <span class="req">*</span></label>
+                  <input class="input" id="co-phone" name="phone" type="tel" autocomplete="tel" placeholder="081234567890">
+                  <span class="field-error" role="alert"></span>
+                </div>
+                <div class="field co-span2">
+                  <label for="co-address">Alamat lengkap <span class="req">*</span></label>
+                  <textarea class="textarea" id="co-address" name="address" rows="3" placeholder="Nama jalan, nomor rumah, kelurahan, kecamatan, kota"></textarea>
+                  <span class="field-error" role="alert"></span>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="co-card">
+              <legend>Periode &amp; Pengambilan</legend>
+              <div class="co-grid">
+                <div class="field">
+                  <label for="co-start">Tanggal mulai sewa <span class="req">*</span></label>
+                  <input class="input" id="co-start" name="start" type="date">
+                  <span class="field-error" role="alert"></span>
+                </div>
+                <div class="field">
+                  <label for="co-end">Tanggal kembali <span class="req">*</span></label>
+                  <input class="input" id="co-end" name="end" type="date">
+                  <span class="field-error" role="alert"></span>
+                </div>
+                <p class="field-hint co-span2">Periode ini berlaku untuk semua barang di keranjang. Total harga ikut berubah otomatis.</p>
+                <div class="field">
+                  <label for="co-method">Metode pengambilan <span class="req">*</span></label>
+                  <select class="select" id="co-method" name="method">
+                    <option value="">Pilih metode</option>
+                    <option value="ambil">Ambil di basecamp</option>
+                    <option value="antar">Diantar ke alamat</option>
+                  </select>
+                  <span class="field-error" role="alert"></span>
+                </div>
+                <div class="field">
+                  <label for="co-payment">Metode pembayaran <span class="req">*</span></label>
+                  <select class="select" id="co-payment" name="payment">
+                    <option value="">Pilih pembayaran</option>
+                    <option value="transfer">Transfer bank</option>
+                    <option value="qris">QRIS</option>
+                    <option value="cod">Bayar saat ambil</option>
+                  </select>
+                  <span class="field-error" role="alert"></span>
+                </div>
+                <div class="field co-span2">
+                  <label for="co-note">Catatan (opsional)</label>
+                  <textarea class="textarea" id="co-note" name="note" rows="2" placeholder="Mis. jam pengambilan atau permintaan khusus"></textarea>
+                  <span class="field-error" role="alert"></span>
+                </div>
+              </div>
+              <div class="field co-agree">
+                <label class="co-check"><input type="checkbox" id="co-agree" name="agree"><span>Saya setuju dengan syarat sewa: barang dikembalikan tepat waktu dan dalam kondisi baik.</span></label>
+                <span class="field-error" role="alert"></span>
+              </div>
+            </fieldset>
+
+            <button class="btn btn-primary btn-block co-submit" type="submit">Buat Pesanan</button>
+          </form>
+
+             <!-- Ringkasan pesanan -->
+          <aside class="co-summary" id="co-summary" aria-label="Ringkasan pesanan">
+            <h2>Ringkasan Pesanan</h2>
+            <ul class="co-items" id="co-items"></ul>
+            <dl class="co-rows">
+              <div><dt>Subtotal sewa</dt><dd id="co-subtotal">Rp 0</dd></div>
+              <div><dt>Biaya layanan</dt><dd id="co-fee">Rp 0</dd></div>
+            </dl>
+            <div class="co-total"><span>Total</span><strong id="co-total">Rp 0</strong></div>
+            <a class="co-edit" href="cart.html">Ubah isi keranjang</a>
+          </aside>
+        </div>
+
+        <!-- Keranjang kosong -->
+        <div class="co-empty" id="co-empty" hidden>
+          <div class="co-empty-ico" id="co-empty-ico"></div>
+          <h2>Belum ada barang untuk di-checkout</h2>
+          <p>Tambahkan perlengkapan ke keranjang terlebih dahulu.</p>
+          <a class="btn btn-primary" href="catalog.html">Jelajahi Katalog</a>
+        </div>
+
+    <!-- Pesanan berhasil -->
+        <div class="co-success" id="co-success" hidden aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../js/utils.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/cart-store.js"></script>
+  <script src="../js/navbar.js"></script>
+  <script src="../js/footer.js"></script>
+  <script src="../js/validators.js"></script>
+  <script src="../js/checkout.js"></script>
+</body>
+</html>

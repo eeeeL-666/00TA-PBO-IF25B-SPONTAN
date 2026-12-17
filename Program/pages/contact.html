@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kontak — LongOutdoor</title>
+  <meta name="description" content="Hubungi LongOutdoor untuk bertanya soal sewa perlengkapan hiking dan camping.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/navbar.css">
+  <link rel="stylesheet" href="../css/contact.css">
+  <link rel="stylesheet" href="../css/footer.css">
+</head>
+<body data-page="contact" data-root="../">
+
+  <div id="site-navbar"></div>
+
+  <main id="main">
+    <section class="page-header">
+      <div class="container">
+        <ol class="breadcrumb" aria-label="Breadcrumb">
+          <li><a href="../index.html">Beranda</a></li>
+          <li aria-current="page">Kontak</li>
+        </ol>
+        <h1>Hubungi Kami</h1>
+        <p>Punya pertanyaan soal ketersediaan, ukuran, atau cara sewa? Kirim pesan dan kami balas secepatnya.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container ct-layout">
+
+        <!-- Informasi kontak -->
+        <div class="ct-info">
+          <h2>Informasi Kontak</h2>
+          <ul class="ct-cards">
+            <li class="ct-card"><span data-icon="pin"></span><div><strong>Alamat Basecamp</strong><p>Jl. Lintas Sumatra No. 12, Terbanggi Besar, Lampung Tengah</p></div></li>
+            <li class="ct-card"><span data-icon="phone"></span><div><strong>Telepon / WhatsApp</strong><p>+62 812-3456-7890</p></div></li>
+            <li class="ct-card"><span data-icon="mail"></span><div><strong>Email</strong><p>halo@longoutdoor.id</p></div></li>
+            <li class="ct-card"><span data-icon="clock"></span><div><strong>Jam Layanan</strong><p>Setiap hari, 08.00 – 20.00 WIB</p></div></li>
+          </ul>
+          <p class="ct-dummy">Data kontak di atas hanya contoh untuk keperluan proyek.</p>
+
+          <div class="ct-faq">
+            <h3>Pertanyaan Umum</h3>
+            <details><summary>Berapa lama minimal sewa?</summary><p>Minimal 1 hari. Tanggal mulai dan kembali dipilih saat menambahkan produk ke keranjang.</p></details>
+            <details><summary>Apakah barang bisa diantar?</summary><p>Bisa. Pilih metode "Diantar ke alamat" saat checkout, atau ambil langsung di basecamp.</p></details>
+            <details><summary>Bagaimana jika barang rusak?</summary><p>Hubungi kami segera. Kerusakan ringan akibat pemakaian wajar tidak dikenakan biaya.</p></details>
+          </div>
+        </div>
+
+        <!-- Form kontak -->
+        <div class="ct-formwrap">
+          <form class="ct-form" id="ct-form" novalidate>
+            <h2>Kirim Pesan</h2>
+            <div class="ct-grid">
+              <div class="field">
+                <label for="ct-name">Nama <span class="req">*</span></label>
+                <input class="input" id="ct-name" name="name" type="text" autocomplete="name" placeholder="Nama kamu">
+                <span class="field-error" role="alert"></span>
+              </div>
+              <div class="field">
+                <label for="ct-email">Email <span class="req">*</span></label>
+                <input class="input" id="ct-email" name="email" type="email" autocomplete="email" placeholder="nama@email.com">
+                <span class="field-error" role="alert"></span>
+              </div>
+              <div class="field">
+                <label for="ct-phone">Telepon (opsional)</label>
+                <input class="input" id="ct-phone" name="phone" type="tel" autocomplete="tel" placeholder="081234567890">
+                <span class="field-error" role="alert"></span>
+              </div>
+              <div class="field">
+                <label for="ct-subject">Topik <span class="req">*</span></label>
+                <select class="select" id="ct-subject" name="subject">
+                  <option value="">Pilih topik</option>
+                  <option>Ketersediaan barang</option>
+                  <option>Cara pemesanan</option>
+                  <option>Pengantaran</option>
+                  <option>Kerja sama</option>
+                  <option>Lainnya</option>
+                </select>
+                <span class="field-error" role="alert"></span>
+              </div>
+              <div class="field ct-span2">
+                <label for="ct-message">Pesan <span class="req">*</span></label>
+                <textarea class="textarea" id="ct-message" name="message" rows="5" placeholder="Tulis pertanyaan atau kebutuhanmu…"></textarea>
+                <span class="ct-counter" id="ct-counter">0 / 500</span>
+                <span class="field-error" role="alert"></span>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit">Kirim Pesan</button>
+          </form>
+
+          <div class="ct-success" id="ct-success" hidden aria-live="polite">
+            <div class="ct-success-ico" id="ct-success-ico"></div>
+            <h2>Pesan Terkirim!</h2>
+            <p id="ct-success-text">Terima kasih. Kami akan membalas secepatnya.</p>
+            <button class="btn btn-outline" id="ct-again" type="button">Kirim Pesan Lain</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../js/utils.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/cart-store.js"></script>
+  <script src="../js/navbar.js"></script>
+  <script src="../js/footer.js"></script>
+  <script src="../js/validators.js"></script>
+  <script src="../js/contact.js"></script>
+</body>
+</html>
