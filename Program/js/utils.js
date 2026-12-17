@@ -36,3 +36,28 @@
       t = setTimeout(function () { fn.apply(ctx, args); }, wait);
     };
   };
+
+   // Helper tanggal (format ISO lokal YYYY-MM-DD, tanpa masalah zona waktu)
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  LO.toISO = function (d) {
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  };
+  LO.todayISO = function () { return LO.toISO(new Date()); };
+  LO.addDays = function (iso, n) {
+    var p = iso.split('-');
+    var d = new Date(+p[0], +p[1] - 1, +p[2] + n);
+    return LO.toISO(d);
+  };
+  LO.diffDays = function (a, b) {
+    var pa = a.split('-'), pb = b.split('-');
+    var da = Date.UTC(+pa[0], +pa[1] - 1, +pa[2]);
+    var db = Date.UTC(+pb[0], +pb[1] - 1, +pb[2]);
+    return Math.round((db - da) / 86400000);
+  };
+  LO.formatDate = function (iso) {
+    if (!iso) return '-';
+    var p = iso.split('-');
+    var bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    return +p[2] + ' ' + bulan[+p[1] - 1] + ' ' + p[0];
+  };
+
