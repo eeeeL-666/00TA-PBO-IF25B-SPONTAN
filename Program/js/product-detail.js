@@ -30,3 +30,18 @@
       return '<tr><th scope="row">' + LO.escapeHtml(k) + '</th><td>' + LO.escapeHtml(specs[k]) + '</td></tr>';
     }).join('') + '</tbody></table>';
   }
+
+   // Render halaman utama
+  function render() {
+    var p = product;
+    var st = LO.stockInfo(p.stock);
+    document.title = p.name + ' — LongOutdoor';
+
+    var crumb = document.getElementById('pd-breadcrumb');
+    if (crumb) {
+      crumb.innerHTML =
+        '<li><a href="../index.html">Beranda</a></li>' +
+        '<li><a href="catalog.html">Katalog</a></li>' +
+        '<li><a href="catalog.html?category=' + p.category + '">' + LO.escapeHtml(LO.categoryName(p.category)) + '</a></li>' +
+        '<li aria-current="page">' + LO.escapeHtml(p.name) + '</li>';
+    }
