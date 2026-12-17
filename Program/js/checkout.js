@@ -29,3 +29,20 @@
       return '';
     };
   }
+
+    // Skema validasi checkout
+  function buildSchema() {
+    var V = LO.validators;
+    return {
+      name: [V.required('Nama lengkap wajib diisi.'), V.minLen(3, 'Nama minimal 3 karakter.'), V.name()],
+      email: [V.required('Email wajib diisi.'), V.email()],
+      phone: [V.required('Nomor telepon wajib diisi.'), V.phone()],
+      address: [V.required('Alamat wajib diisi.'), V.minLen(10, 'Alamat terlalu singkat, tuliskan lebih lengkap (min. 10 karakter).')],
+      start: [V.required('Tanggal mulai wajib diisi.'), V.notBeforeToday('Tanggal mulai tidak boleh sebelum hari ini.')],
+      end: [endAfterStart()],
+      method: [V.required('Pilih metode pengambilan.')],
+      payment: [V.required('Pilih metode pembayaran.')],
+      note: [V.maxLen(200, 'Catatan maksimal 200 karakter.')],
+      agree: [V.checked('Kamu harus menyetujui syarat sewa.')]
+    };
+  }
