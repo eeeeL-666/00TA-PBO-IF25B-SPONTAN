@@ -1,0 +1,59 @@
+<!-- Struktur halaman detail produk -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detail Produk — LongOutdoor</title>
+  <meta name="description" content="Detail produk, spesifikasi, dan harga sewa per hari di LongOutdoor.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/navbar.css">
+  <link rel="stylesheet" href="../css/product-card.css">
+  <link rel="stylesheet" href="../css/product-detail.css">
+  <link rel="stylesheet" href="../css/footer.css">
+</head>
+<body data-page="detail" data-root="../">
+
+  <div id="site-navbar"></div>
+
+  <main id="main">
+    <section class="page-header pd-header">
+      <div class="container">
+        <ol class="breadcrumb" aria-label="Breadcrumb" id="pd-breadcrumb">
+          <li><a href="../index.html">Beranda</a></li>
+          <li><a href="catalog.html">Katalog</a></li>
+          <li aria-current="page">Detail Produk</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section--tight">
+      <div class="container">
+        <!-- [G02] Diisi product-detail.js (konten produk atau pesan "tidak ditemukan") -->
+        <div id="pd-root" aria-live="polite"></div>
+
+        <!-- [G09] Produk terkait -->
+        <section class="pd-related" id="pd-related" hidden aria-labelledby="pd-related-title">
+          <h2 id="pd-related-title">Produk Terkait</h2>
+          <div class="pd-related-grid" id="pd-related-grid"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../js/utils.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/cart-store.js"></script>
+  <script src="../js/navbar.js"></script>
+  <script src="../js/footer.js"></script>
+  <script src="../js/product-card.js"></script>
+  <script src="../js/product-detail.js"></script>
+</body>
+</html>
