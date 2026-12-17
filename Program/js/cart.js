@@ -37,3 +37,8 @@
     count: function () {
       return items.reduce(function (n, it) { return n + it.qty; }, 0);
     },
+
+        // Lama sewa: minimal 1 hari
+    days: function (it) {
+      return Math.max(1, LO.diffDays(it.start, it.end));
+    },
