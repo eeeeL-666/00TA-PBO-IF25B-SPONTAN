@@ -1,122 +1,27 @@
 (function () {
   'use strict';
   var LO = (window.LO = window.LO || {});
-  var KEY = 'longoutdoor_cart_v1';
-  var SERVICE_FEE = 5000; // [G16] biaya layanan flat per pesanan
+  var el = {};
+  var armed = {}; // [G15] konfirmasi dua langkah per item
 
-  // Baca & bersihkan data dari localStorage
-  function load() {
-    var raw = LO.storage.get(KEY, []);
-    if (!Array.isArray(raw)) return [];
-    return raw.filter(function (it) {
-      return it && LO.getProduct(it.id) && it.qty > 0 && it.start && it.end;
-    }).map(function (it) {
-      var p = LO.getProduct(it.id);
-      it.qty = Math.min(Math.max(parseInt(it.qty, 10) || 1, 1), p.stock);
-      return it;
-    });
-  }
+  // Markup satu baris barang
+  function row(it) {
+    var p = LO.getProduct(it.id);
+    var d = LO.cart.days(it);
+    return '<li class="cr-item" data-uid="' + it.uid + '">' +
+      '<a class="cr-thumb" href="' + LO.productUrl(p.id) + '"><img src="' + LO.url(p.images[0]) + '" alt="' + LO.escapeHtml(p.name) + '"></a>' +
+      '<div class="cr-info">' +
+        '<span class="cr-cat">' + LO.escapeHtml(LO.categoryName(p.category)) + '</span>' +
+        '<h3><a href="' + LO.productUrl(p.id) + '">' + LO.escapeHtml(p.name) + '</a></h3>' +
+        '<p class="cr-dates">' + LO.icons.calendar + '<span>' + LO.formatDate(it.start) + ' – ' + LO.formatDate(it.end) + ' · ' + d + ' hari</span></p>' +
+        '<p class="cr-unit">' + LO.formatRupiah(p.price) + ' / hari</p>' +
+      '</div>' +
 
-  var items = load();
-
-  function save() {
-    LO.storage.set(KEY, items);
-    try {
-      window.dispatchEvent(new CustomEvent('lo:cart-updated', { detail: { count: cart.count() } }));
-    } catch (e) { /* browser lama */ }
-  }
-
-  function uid() {
-    return 'ci_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-  }
-
-  var cart = (LO.cart = {
-    // [G10] Akses data
-    getItems: function () { return items.slice(); },
-    isEmpty: function () { return items.length === 0; },
-    count: function () {
-      return items.reduce(function (n, it) { return n + it.qty; }, 0);
-    },
-
-        // Lama sewa: minimal 1 hari
-    days: function (it) {
-      return Math.max(1, LO.diffDays(it.start, it.end));
-    },
-
-     // Tambah ke keranjang (gabung jika produk & tanggal sama)
-    add: function (id, qty, start, end) {
-      var p = LO.getProduct(id);
-      if (!p) return { ok: false, message: 'Produk tidak ditemukan.' };
-      qty = parseInt(qty, 10) || 1;
-      var found = null;
-      items.forEach(function (it) {
-        if (it.id === id && it.start === start && it.end === end) found = it;
-      });
-      var current = found ? found.qty : 0;
-      if (current + qty > p.stock) {
-        return { ok: false, message: 'Stok ' + p.name + ' hanya tersedia ' + p.stock + ' unit.' };
-      }
-      if (found) found.qty += qty;
-      else items.push({ uid: uid(), id: id, qty: qty, start: start, end: end });
-      save();
-      return { ok: true };
-    },
-
-    // Ubah jumlah (dibatasi 1..stok)
-    setQty: function (itemUid, qty) {
-      qty = parseInt(qty, 10);
-      if (isNaN(qty)) return { ok: false, message: 'Jumlah tidak valid.' };
-      var res = { ok: true };
-      items.forEach(function (it) {
-        if (it.uid !== itemUid) return;
-        var p = LO.getProduct(it.id);
-        if (qty < 1) qty = 1;
-        if (qty > p.stock) { qty = p.stock; res = { ok: false, message: 'Stok maksimal ' + p.stock + ' unit.' }; }
-        it.qty = qty;
-      });
-      save();
-      return res;
-    },
-
-    // Hapus item & kosongkan
-    remove: function (itemUid) {
-      items = items.filter(function (it) { return it.uid !== itemUid; });
-      save();
-    },
-    clear: function () {
-      items = [];
-      save();
-    },
-
-    // Samakan periode sewa semua item (dipakai checkout)
-    setPeriodAll: function (start, end) {
-      items.forEach(function (it) { it.start = start; it.end = end; });
-      save();
-    },
-
-    // Perhitungan harga
-    lineTotal: function (it) {
-      var p = LO.getProduct(it.id);
-      return p.price * it.qty * cart.days(it);
-    },
-    subtotal: function () {
-      return items.reduce(function (sum, it) { return sum + cart.lineTotal(it); }, 0);
-    },
-    serviceFee: function () { return items.length ? SERVICE_FEE : 0; },
-    total: function () { return cart.subtotal() + cart.serviceFee(); },
-    earliestStart: function () {
-      return items.reduce(function (min, it) { return !min || it.start < min ? it.start : min; }, '');
-    },
-    latestEnd: function () {
-      return items.reduce(function (max, it) { return !max || it.end > max ? it.end : max; }, '');
-    }
-  });
-
-    // Sinkron antar tab browser
-  window.addEventListener('storage', function (e) {
-    if (e.key === KEY) {
-      items = load();
-      try { window.dispatchEvent(new CustomEvent('lo:cart-updated')); } catch (err) { /* abaikan */ }
-    }
-  });
-})();
+      // Stepper jumlah
+      '<div class="cr-qty" role="group" aria-label="Jumlah ' + LO.escapeHtml(p.name) + '">' +
+        '<button type="button" data-act="minus" aria-label="Kurangi jumlah"' + (it.qty <= 1 ? ' disabled' : '') + '>' + LO.icons.minus + '</button>' +
+        '<input type="number" min="1" max="' + p.stock + '" value="' + it.qty + '" data-act="input" aria-label="Jumlah">' +
+        '<button type="button" data-act="plus" aria-label="Tambah jumlah"' + (it.qty >= p.stock ? ' disabled' : '') + '>' + LO.icons.plus + '</button>' +
+      '</div>' +
+      '<div class="cr-line">' +
+        '<strong>' + LO.formatRupiah(LO.cart.lineTotal(it)) + '</strong>' +
