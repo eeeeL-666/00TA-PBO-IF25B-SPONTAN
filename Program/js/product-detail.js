@@ -205,3 +205,33 @@
     });
     updateEstimate();
   }
+
+// Produk terkait
+  function renderRelated() {
+    var list = LO.relatedProducts(product.id, 4);
+    if (!list.length) return;
+    document.getElementById('pd-related-grid').innerHTML = list.map(LO.renderProductCard).join('');
+    document.getElementById('pd-related').hidden = false;
+    document.getElementById('pd-related-grid').addEventListener('click', function (e) {
+      var btn = e.target.closest('.pc-add');
+      if (!btn) return;
+      var s = LO.addDays(LO.todayISO(), 1);
+      var res = LO.cart.add(btn.getAttribute('data-id'), 1, s, LO.addDays(s, 2));
+      if (res.ok) LO.toast('Ditambahkan ke keranjang', 'success'); else LO.toast(res.message, 'error');
+    });
+  }
+
+  function init() {
+    root = document.getElementById('pd-root');
+    if (!root) return;
+    product = LO.getProduct(getId());
+    if (!product) { renderNotFound(); return; }
+    render();
+    bindGallery();
+    bindForm();
+    renderRelated();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
