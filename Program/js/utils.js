@@ -118,3 +118,26 @@
       setTimeout(function () { if (item.parentNode) item.parentNode.removeChild(item); }, 320);
     }, 2800);
   };
+
+    //  Aman terhadap localStorage yang diblokir browser
+  LO.storage = {
+    _mem: {},
+    get: function (key, fallback) {
+      try {
+        var raw = window.localStorage.getItem(key);
+        return raw == null ? fallback : JSON.parse(raw);
+      } catch (e) {
+        return this._mem.hasOwnProperty(key) ? this._mem[key] : fallback;
+      }
+    },
+    set: function (key, value) {
+      try { window.localStorage.setItem(key, JSON.stringify(value)); }
+      catch (e) { this._mem[key] = value; }
+    },
+    remove: function (key) {
+      try { window.localStorage.removeItem(key); } catch (e) { /* abaikan */ }
+      delete this._mem[key];
+    }
+  };
+})();
+
