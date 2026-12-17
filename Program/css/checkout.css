@@ -36,3 +36,24 @@
 .co-empty-ico svg { width: 36px; height: 36px; }
 .co-empty h2 { font-size: 1.4rem; font-weight: 800; }
 .co-empty p { margin: 10px 0 24px; color: var(--muted); }
+
+/* ===== Pesanan berhasil ===== */
+.co-success-card { max-width: 640px; margin: 8px auto; padding: 44px 36px; text-align: center; background: var(--white); border: 1px solid var(--line); border-radius: 28px; box-shadow: var(--shadow); }
+.co-success-ico { display: grid; place-items: center; width: 84px; height: 84px; margin: 0 auto 20px; border-radius: 50%; background: var(--forest); color: var(--white); animation: coPop .6s var(--ease) both; }
+.co-success-ico svg { width: 40px; height: 40px; stroke-width: 3; }
+@keyframes coPop { from { transform: scale(.3); opacity: 0; } to { transform: none; opacity: 1; } }
+.co-success-card h2 { font-size: 1.7rem; font-weight: 800; }
+.co-success-card > p { margin-top: 10px; color: var(--muted); }
+.co-code { margin: 24px 0; padding: 16px; border: 2px dashed var(--orange); border-radius: var(--radius); background: #FBF1E6; }
+.co-code span { display: block; font-size: .78rem; font-weight: 600; color: var(--muted); }
+.co-code strong { font-size: 1.5rem; font-weight: 800; letter-spacing: .06em; color: var(--forest); }
+.co-success-list { margin-bottom: 16px; text-align: left; }
+.co-success-list li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: .92rem; }
+.co-success-list small { color: var(--muted); }
+.co-success-meta { margin: 0; text-align: left; }
+.co-success-meta div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; font-size: .92rem; }
+.co-success-meta dt { color: var(--muted); }
+.co-success-meta dd { margin: 0; font-weight: 700; text-align: right; }
+.co-success-meta .is-total { font-size: 1.2rem; color: var(--forest); }
+.co-demo { margin-top: 18px; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--cream); font-size: .8rem; color: var(--muted); }
+.co-success-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
