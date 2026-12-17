@@ -123,3 +123,16 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .stars svg { width: 15px; height: 15px; }
 .divider { height: 1px; background: var(--line); border: 0; margin: 20px 0; }
 
+/* ===== Page header (dipakai semua halaman selain beranda) ===== */
+.page-header { padding: 44px 0 40px; background: var(--forest); color: var(--white); position: relative; overflow: hidden; }
+.page-header::after {
+  content: ""; position: absolute; right: -80px; top: -120px; width: 360px; height: 360px;
+  border-radius: 50%; background: radial-gradient(circle, rgba(213, 138, 70, .35), transparent 70%);
+}
+.page-header h1 { color: var(--white); font-size: clamp(1.8rem, 4vw, 2.7rem); font-weight: 800; position: relative; z-index: 1; }
+.page-header p { margin-top: 10px; color: rgba(255, 255, 255, .78); max-width: 560px; position: relative; z-index: 1; }
+.breadcrumb { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; font-size: .85rem; color: rgba(255, 255, 255, .65); position: relative; z-index: 1; }
+.breadcrumb a:hover { color: var(--orange); }
+.breadcrumb li + li::before { content: "/"; margin-right: 8px; opacity: .5; }
+.breadcrumb [aria-current] { color: var(--white); font-weight: 600; }
+
