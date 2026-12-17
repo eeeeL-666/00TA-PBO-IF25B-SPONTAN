@@ -136,3 +136,22 @@
       document.getElementById('co-empty').hidden = false;
       return;
     }
+
+     // Tanggal awal diambil dari keranjang
+    var today = LO.todayISO();
+    form.elements.start.min = today;
+    form.elements.start.value = LO.cart.earliestStart() >= today ? LO.cart.earliestStart() : LO.addDays(today, 1);
+    var end = LO.cart.latestEnd();
+    form.elements.end.value = end > form.elements.start.value ? end : LO.addDays(form.elements.start.value, 2);
+    form.elements.end.min = LO.addDays(form.elements.start.value, 1);
+    onDateChange();
+
+    renderSummary();
+    ctl = LO.formUtil.attach(form, buildSchema(), placeOrder);
+    form.elements.start.addEventListener('change', function () { onDateChange(); ctl.validateField('end'); });
+    form.elements.end.addEventListener('change', onDateChange);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
