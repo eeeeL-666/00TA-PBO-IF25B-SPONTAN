@@ -23,3 +23,13 @@
 .cr-dates { display: flex; align-items: center; gap: 6px; font-size: .84rem; color: var(--charcoal); }
 .cr-dates svg { width: 15px; height: 15px; flex-shrink: 0; color: var(--orange-dark); }
 .cr-unit { margin-top: 2px; font-size: .82rem; color: var(--muted); }
+
+/* ===== Stepper jumlah ===== */
+.cr-qty { display: flex; align-items: center; border: 1.5px solid var(--line); border-radius: 999px; overflow: hidden; }
+.cr-qty button { display: grid; place-items: center; width: 36px; height: 38px; border: 0; background: var(--sage-light); color: var(--forest); transition: background .2s; }
+.cr-qty button:hover:not(:disabled) { background: var(--forest); color: var(--white); }
+.cr-qty button:disabled { opacity: .4; cursor: not-allowed; }
+.cr-qty button svg { width: 14px; height: 14px; }
+.cr-qty input { width: 48px; border: 0; text-align: center; font-weight: 700; padding: 8px 0; background: transparent; -moz-appearance: textfield; }
+.cr-qty input::-webkit-outer-spin-button, .cr-qty input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.cr-qty input:focus { outline: none; }
