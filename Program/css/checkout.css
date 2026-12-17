@@ -57,3 +57,15 @@
 .co-success-meta .is-total { font-size: 1.2rem; color: var(--forest); }
 .co-demo { margin-top: 18px; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--cream); font-size: .8rem; color: var(--muted); }
 .co-success-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+
+/* ===== Responsive checkout ===== */
+@media (max-width: 980px) {
+  .co-layout { grid-template-columns: 1fr; }
+  .co-summary { position: static; order: -1; }
+}
+@media (max-width: 560px) {
+  .co-card { padding: 20px 16px; }
+  .co-grid { grid-template-columns: 1fr; }
+  .co-span2 { grid-column: auto; }
+  .co-success-card { padding: 32px 18px; }
+}
