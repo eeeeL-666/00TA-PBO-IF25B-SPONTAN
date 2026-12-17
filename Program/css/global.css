@@ -112,3 +112,14 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .field-error { min-height: 1.1em; font-size: .8rem; font-weight: 500; color: var(--danger); }
 .field-hint { font-size: .8rem; color: var(--muted); }
 
+/* ===== Badges & misc ===== */
+.badge {
+  display: inline-block; padding: 4px 10px; font-size: .72rem; font-weight: 700;
+  letter-spacing: .03em; border-radius: 999px; background: var(--orange); color: var(--white);
+}
+.badge--green { background: var(--forest); }
+.badge--sage { background: var(--sage-light); color: var(--forest); }
+.stars { display: inline-flex; gap: 2px; color: var(--orange); }
+.stars svg { width: 15px; height: 15px; }
+.divider { height: 1px; background: var(--line); border: 0; margin: 20px 0; }
+
