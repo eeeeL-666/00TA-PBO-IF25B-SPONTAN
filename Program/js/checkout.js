@@ -19,3 +19,13 @@
     document.getElementById('co-fee').textContent = LO.formatRupiah(LO.cart.serviceFee());
     document.getElementById('co-total').textContent = LO.formatRupiah(LO.cart.total());
   }
+
+   // Aturan validasi tanggal bergantung satu sama lain
+  function endAfterStart() {
+    return function (v) {
+      var s = form.elements.start.value;
+      if (!v) return 'Tanggal kembali wajib diisi.';
+      if (s && v <= s) return 'Tanggal kembali harus setelah tanggal mulai.';
+      return '';
+    };
+  }
