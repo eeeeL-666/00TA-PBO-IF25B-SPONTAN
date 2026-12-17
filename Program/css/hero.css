@@ -17,3 +17,11 @@
 }
 .hm-hero h1 span { display: block; color: var(--orange); }
 .hm-hero-copy > p { margin-top: 20px; max-width: 520px; font-size: 1.1rem; color: rgba(255, 255, 255, .8); }
+
+/* ===== CTA & statistik ===== */
+.hm-hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+.hm-hero-stats { display: flex; flex-wrap: wrap; gap: 34px; margin: 44px 0 0; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, .16); }
+.hm-hero-stats dt { font-size: .8rem; color: rgba(255, 255, 255, .6); order: 2; }
+.hm-hero-stats dd { margin: 0; font-size: 1.9rem; font-weight: 800; line-height: 1.1; color: var(--white); }
+.hm-hero-stats dd small { font-size: 1rem; font-weight: 600; color: rgba(255, 255, 255, .6); }
+.hm-hero-stats div { display: flex; flex-direction: column; }
