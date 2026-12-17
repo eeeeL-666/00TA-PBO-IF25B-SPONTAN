@@ -192,3 +192,16 @@
     document.getElementById('pd-minus').addEventListener('click', function () { setQty(qty - 1); });
     document.getElementById('pd-plus').addEventListener('click', function () { setQty(qty + 1); });
     document.getElementById('pd-qty').addEventListener('change', function (e) { setQty(e.target.value); });
+
+    // Tambah ke keranjang
+    document.getElementById('pd-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!datesValid()) { LO.toast('Periksa kembali tanggal sewa.', 'error'); return; }
+      var res = LO.cart.add(product.id, qty, start, end);
+      if (!res.ok) { LO.toast(res.message, 'error'); return; }
+      LO.toast(qty + ' × ' + product.name + ' ditambahkan ke keranjang', 'success');
+      var link = document.getElementById('pd-go-cart');
+      link.hidden = false;
+    });
+    updateEstimate();
+  }
