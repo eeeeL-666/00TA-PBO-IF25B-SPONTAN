@@ -93,3 +93,21 @@
       items.forEach(function (it) { it.start = start; it.end = end; });
       save();
     },
+
+    // Perhitungan harga
+    lineTotal: function (it) {
+      var p = LO.getProduct(it.id);
+      return p.price * it.qty * cart.days(it);
+    },
+    subtotal: function () {
+      return items.reduce(function (sum, it) { return sum + cart.lineTotal(it); }, 0);
+    },
+    serviceFee: function () { return items.length ? SERVICE_FEE : 0; },
+    total: function () { return cart.subtotal() + cart.serviceFee(); },
+    earliestStart: function () {
+      return items.reduce(function (min, it) { return !min || it.start < min ? it.start : min; }, '');
+    },
+    latestEnd: function () {
+      return items.reduce(function (max, it) { return !max || it.end > max ? it.end : max; }, '');
+    }
+  });
