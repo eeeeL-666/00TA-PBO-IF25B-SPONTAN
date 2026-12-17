@@ -169,3 +169,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .section { padding: 64px 0; }
   .section-head { margin-bottom: 32px; }
 }
+@media (max-width: 600px) {
+  .container { width: min(100% - 32px, var(--container)); }
+  .section { padding: 52px 0; }
+  .btn { padding: 12px 20px; }
+  #lo-toast { left: 16px; right: 16px; bottom: 16px; }
+  .lo-toast-item { max-width: none; }
+}
