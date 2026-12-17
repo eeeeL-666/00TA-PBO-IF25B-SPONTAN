@@ -1,0 +1,4 @@
+/* ===== Header & layout ===== */
+.pd-header { padding: 26px 0; }
+.pd-header .breadcrumb { margin-bottom: 0; }
+.pd-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: start; }
