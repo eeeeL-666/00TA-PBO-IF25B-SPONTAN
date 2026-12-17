@@ -45,3 +45,18 @@
 .ab-member p { margin-top: 4px; font-size: .86rem; color: var(--muted); }
 .ab-cta { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 48px; padding: 32px 40px; border-radius: var(--radius-lg); background: var(--forest); }
 .ab-cta h3 { color: var(--white); font-size: 1.3rem; font-weight: 800; }
+
+/* ===== Responsive about ===== */
+@media (max-width: 900px) {
+  .ab-profile { grid-template-columns: 1fr; gap: 44px; }
+  .ab-stat { right: 12px; }
+  .ab-vm { grid-template-columns: 1fr; }
+  .ab-values { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .ab-vision, .ab-mission { padding: 26px 20px; }
+  .ab-values { gap: 12px; }
+  .ab-value { padding: 22px 14px; }
+  .ab-team { grid-template-columns: 1fr; }
+  .ab-cta { padding: 26px 22px; text-align: center; justify-content: center; }
+}
