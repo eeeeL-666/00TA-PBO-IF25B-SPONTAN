@@ -42,3 +42,24 @@
 
     el.list.innerHTML = items.map(row).join('');
     el.count.textContent = LO.cart.count();
+
+    // Ringkasan
+    el.subtotal.textContent = LO.formatRupiah(LO.cart.subtotal());
+    el.fee.textContent = LO.formatRupiah(LO.cart.serviceFee());
+    el.total.textContent = LO.formatRupiah(LO.cart.total());
+  }
+
+  function onListClick(e) {
+    var btn = e.target.closest('[data-act]');
+    if (!btn || btn.tagName === 'INPUT') return;
+    var li = btn.closest('.cr-item');
+    var uid = li.getAttribute('data-uid');
+    var item = LO.cart.getItems().filter(function (i) { return i.uid === uid; })[0];
+    if (!item) return;
+    var act = btn.getAttribute('data-act');
+
+    if (act === 'plus' || act === 'minus') {
+      var res = LO.cart.setQty(uid, item.qty + (act === 'plus' ? 1 : -1));
+      if (!res.ok && res.message) LO.toast(res.message, 'error');
+      render();
+    } else if (act === 'remove') {
