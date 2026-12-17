@@ -46,3 +46,13 @@
       agree: [V.checked('Kamu harus menyetujui syarat sewa.')]
     };
   }
+
+    // Ubah periode -> perbarui seluruh item keranjang & ringkasan
+  function onDateChange() {
+    var s = form.elements.start.value, e = form.elements.end.value;
+    if (s) form.elements.end.min = LO.addDays(s, 1);
+    if (s && e && e > s && s >= LO.todayISO()) {
+      LO.cart.setPeriodAll(s, e);
+      renderSummary();
+    }
+  }
