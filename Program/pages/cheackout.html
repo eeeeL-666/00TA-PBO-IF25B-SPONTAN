@@ -113,3 +113,24 @@
 
             <button class="btn btn-primary btn-block co-submit" type="submit">Buat Pesanan</button>
           </form>
+
+             <!-- Ringkasan pesanan -->
+          <aside class="co-summary" id="co-summary" aria-label="Ringkasan pesanan">
+            <h2>Ringkasan Pesanan</h2>
+            <ul class="co-items" id="co-items"></ul>
+            <dl class="co-rows">
+              <div><dt>Subtotal sewa</dt><dd id="co-subtotal">Rp 0</dd></div>
+              <div><dt>Biaya layanan</dt><dd id="co-fee">Rp 0</dd></div>
+            </dl>
+            <div class="co-total"><span>Total</span><strong id="co-total">Rp 0</strong></div>
+            <a class="co-edit" href="cart.html">Ubah isi keranjang</a>
+          </aside>
+        </div>
+
+        <!-- Keranjang kosong -->
+        <div class="co-empty" id="co-empty" hidden>
+          <div class="co-empty-ico" id="co-empty-ico"></div>
+          <h2>Belum ada barang untuk di-checkout</h2>
+          <p>Tambahkan perlengkapan ke keranjang terlebih dahulu.</p>
+          <a class="btn btn-primary" href="catalog.html">Jelajahi Katalog</a>
+        </div>
