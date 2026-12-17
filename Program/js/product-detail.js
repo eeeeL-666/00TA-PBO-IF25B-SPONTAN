@@ -154,3 +154,41 @@
     document.getElementById('pd-estimate-days').textContent = ok ? qty + ' unit × ' + d + ' hari' : 'Estimasi total';
     document.getElementById('pd-estimate-total').textContent = ok ? LO.formatRupiah(product.price * qty * d) : '—';
   }
+
+    // Kontrol jumlah (1..stok)
+  function setQty(v) {
+    v = parseInt(v, 10);
+    if (isNaN(v) || v < 1) v = 1;
+    if (v > product.stock) {
+      v = product.stock;
+      LO.toast('Stok maksimal ' + product.stock + ' unit.', 'error');
+    }
+    qty = v;
+    document.getElementById('pd-qty').value = qty;
+    updateEstimate();
+  }
+
+  function bindForm() {
+    var inStart = document.getElementById('pd-start');
+    var inEnd = document.getElementById('pd-end');
+    var today = LO.todayISO();
+    start = LO.addDays(today, 1);
+    end = LO.addDays(start, 2);
+    inStart.min = today;
+    inStart.value = start;
+    inEnd.min = LO.addDays(start, 1);
+    inEnd.value = end;
+
+    inStart.addEventListener('change', function () {
+      start = inStart.value;
+      if (start) {
+        inEnd.min = LO.addDays(start, 1);
+        if (!end || end <= start) { end = LO.addDays(start, 1); inEnd.value = end; }
+      }
+      updateEstimate();
+    });
+    inEnd.addEventListener('change', function () { end = inEnd.value; updateEstimate(); });
+
+    document.getElementById('pd-minus').addEventListener('click', function () { setQty(qty - 1); });
+    document.getElementById('pd-plus').addEventListener('click', function () { setQty(qty + 1); });
+    document.getElementById('pd-qty').addEventListener('change', function (e) { setQty(e.target.value); });
