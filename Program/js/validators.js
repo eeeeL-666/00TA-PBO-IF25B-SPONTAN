@@ -58,3 +58,64 @@
     }
     return '';
   }
+
+    // Pasang validasi ke seluruh form
+  function attach(form, schema, onValid) {
+    function fieldOf(name) { return form.elements[name]; }
+
+    Object.keys(schema).forEach(function (name) {
+      var f = fieldOf(name);
+      if (!f) return;
+      f.addEventListener('blur', function () { setState(f, checkField(f, schema[name])); });
+      f.addEventListener('input', function () {
+        // hanya validasi ulang saat sudah pernah error, agar tidak mengganggu saat mengetik
+        if (f.closest('.field') && f.closest('.field').classList.contains('has-error')) setState(f, checkField(f, schema[name]));
+      });
+      f.addEventListener('change', function () { setState(f, checkField(f, schema[name])); });
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var firstBad = null;
+      Object.keys(schema).forEach(function (name) {
+        var f = fieldOf(name);
+        if (!f) return;
+        var msg = checkField(f, schema[name]);
+        setState(f, msg);
+        if (msg && !firstBad) firstBad = f;
+      });
+      if (firstBad) {
+        firstBad.focus();
+        LO.toast('Periksa kembali isian yang ditandai merah.', 'error');
+        return;
+      }
+      onValid(form);
+    });
+
+    return {
+      validateAll: function () {
+        var ok = true;
+        Object.keys(schema).forEach(function (name) {
+          var f = fieldOf(name);
+          if (f && checkField(f, schema[name])) ok = false;
+        });
+        return ok;
+      },
+      validateField: function (name) {
+        var f = fieldOf(name);
+        if (f) setState(f, checkField(f, schema[name]));
+      },
+      reset: function () {
+        Object.keys(schema).forEach(function (name) {
+          var f = fieldOf(name);
+          if (f) setState(f, '');
+          var w = f && f.closest('.field');
+          if (w) w.classList.remove('is-valid');
+        });
+      }
+    };
+  }
+
+  LO.validators = V;
+  LO.formUtil = { attach: attach, setState: setState, checkField: checkField };
+})();
