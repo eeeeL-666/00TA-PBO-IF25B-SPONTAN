@@ -77,3 +77,13 @@
       save();
       return res;
     },
+
+    // Hapus item & kosongkan
+    remove: function (itemUid) {
+      items = items.filter(function (it) { return it.uid !== itemUid; });
+      save();
+    },
+    clear: function () {
+      items = [];
+      save();
+    },
