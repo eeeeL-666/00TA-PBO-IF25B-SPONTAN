@@ -61,3 +61,19 @@
       save();
       return { ok: true };
     },
+
+    // Ubah jumlah (dibatasi 1..stok)
+    setQty: function (itemUid, qty) {
+      qty = parseInt(qty, 10);
+      if (isNaN(qty)) return { ok: false, message: 'Jumlah tidak valid.' };
+      var res = { ok: true };
+      items.forEach(function (it) {
+        if (it.uid !== itemUid) return;
+        var p = LO.getProduct(it.id);
+        if (qty < 1) qty = 1;
+        if (qty > p.stock) { qty = p.stock; res = { ok: false, message: 'Stok maksimal ' + p.stock + ' unit.' }; }
+        it.qty = qty;
+      });
+      save();
+      return res;
+    },
