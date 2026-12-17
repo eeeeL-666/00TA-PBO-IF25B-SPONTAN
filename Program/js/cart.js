@@ -63,3 +63,22 @@
       if (!res.ok && res.message) LO.toast(res.message, 'error');
       render();
     } else if (act === 'remove') {
+
+      // Klik pertama meminta konfirmasi, klik kedua menghapus
+      if (!armed[uid]) {
+        armed[uid] = true;
+        btn.classList.add('is-armed');
+        btn.querySelector('span').textContent = 'Yakin?';
+        setTimeout(function () {
+          delete armed[uid];
+          if (btn.isConnected) { btn.classList.remove('is-armed'); btn.querySelector('span').textContent = 'Hapus'; }
+        }, 3000);
+        return;
+      }
+      delete armed[uid];
+      var name = LO.getProduct(item.id).name;
+      LO.cart.remove(uid);
+      LO.toast(name + ' dihapus dari keranjang');
+      render();
+    }
+  }
