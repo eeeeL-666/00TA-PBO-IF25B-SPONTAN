@@ -70,3 +70,20 @@
             '<span class="pc-stock ' + st.cls + '">' + st.text + '</span></div>' +
           '<div class="pd-price">' + LO.formatRupiah(p.price) + '<small>/ hari</small></div>' +
           '<p class="pd-desc">' + LO.escapeHtml(p.description) + '</p>' +
+
+          // Form sewa
+          '<form class="pd-rent" id="pd-form" novalidate>' +
+            '<div class="pd-rent-row">' +
+              '<div class="field"><label for="pd-start">Tanggal mulai sewa</label>' +
+                '<input class="input" id="pd-start" type="date"></div>' +
+              '<div class="field"><label for="pd-end">Tanggal kembali</label>' +
+                '<input class="input" id="pd-end" type="date"></div>' +
+            '</div>' +
+            '<p class="field-error" id="pd-date-error" role="alert"></p>' +
+            '<div class="pd-rent-row pd-rent-row--qty">' +
+              '<div class="field"><label for="pd-qty">Jumlah</label>' +
+                '<div class="pd-qty">' +
+                  '<button type="button" id="pd-minus" aria-label="Kurangi jumlah">' + LO.icons.minus + '</button>' +
+                  '<input id="pd-qty" type="number" min="1" max="' + p.stock + '" value="1" inputmode="numeric" aria-label="Jumlah unit">' +
+                  '<button type="button" id="pd-plus" aria-label="Tambah jumlah">' + LO.icons.plus + '</button>' +
+                '</div></div>' +
