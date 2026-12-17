@@ -29,3 +29,10 @@
 .co-total { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; padding-top: 16px; border-top: 1.5px dashed var(--line); }
 .co-total strong { font-size: 1.5rem; font-weight: 800; color: var(--forest); }
 .co-edit { display: inline-block; margin-top: 16px; font-size: .88rem; font-weight: 700; color: var(--orange-dark); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ===== Empty state ===== */
+.co-empty { max-width: 520px; margin: 24px auto; padding: 60px 28px; text-align: center; background: var(--white); border: 1.5px dashed var(--sage); border-radius: var(--radius-lg); }
+.co-empty-ico { display: grid; place-items: center; width: 82px; height: 82px; margin: 0 auto 20px; border-radius: 50%; background: var(--sage-light); color: var(--forest); }
+.co-empty-ico svg { width: 36px; height: 36px; }
+.co-empty h2 { font-size: 1.4rem; font-weight: 800; }
+.co-empty p { margin: 10px 0 24px; color: var(--muted); }
