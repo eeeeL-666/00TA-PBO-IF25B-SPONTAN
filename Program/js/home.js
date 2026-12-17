@@ -97,3 +97,31 @@
     }
     nodes.forEach(function (n) { if (!n.classList.contains('is-visible')) io.observe(n); });
   };
+
+    // Hitung naik angka statistik hero
+  function initCounters() {
+    LO.qsa('[data-count]').forEach(function (el) {
+      var target = parseInt(el.getAttribute('data-count'), 10);
+      if (!target || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var t0 = null, dur = 1400;
+      function step(ts) {
+        if (!t0) t0 = ts;
+        var p = Math.min((ts - t0) / dur, 1);
+        var val = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        el.textContent = val.toLocaleString('id-ID');
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  function init() {
+    injectIcons();
+    initTestimonials();
+    initCounters();
+    LO.observeReveal();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
