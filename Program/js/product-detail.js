@@ -23,3 +23,10 @@
         '<a class="btn btn-primary" href="catalog.html">Kembali ke Katalog</a>' +
       '</div>';
   }
+
+    // Tabel spesifikasi
+  function specsHtml(specs) {
+    return '<table class="pd-specs"><tbody>' + Object.keys(specs).map(function (k) {
+      return '<tr><th scope="row">' + LO.escapeHtml(k) + '</th><td>' + LO.escapeHtml(specs[k]) + '</td></tr>';
+    }).join('') + '</tbody></table>';
+  }
