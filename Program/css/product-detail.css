@@ -43,3 +43,8 @@
 .pd-qty input { width: 100%; min-width: 0; border: 0; text-align: center; font-weight: 700; font-size: 1rem; padding: 10px 0; -moz-appearance: textfield; background: transparent; }
 .pd-qty input::-webkit-outer-spin-button, .pd-qty input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .pd-qty input:focus { outline: none; }
+
+/* ===== Estimasi harga ===== */
+.pd-estimate { padding: 10px 16px; border-radius: var(--radius); background: var(--cream); text-align: right; }
+.pd-estimate-label { display: block; font-size: .78rem; color: var(--muted); }
+.pd-estimate strong { font-size: 1.25rem; color: var(--forest); }
