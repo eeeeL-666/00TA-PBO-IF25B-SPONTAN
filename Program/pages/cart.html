@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!-- Struktur halaman keranjang -->
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keranjang — LongOutdoor</title>
+  <meta name="description" content="Tinjau perlengkapan outdoor yang akan kamu sewa sebelum checkout.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/navbar.css">
+  <link rel="stylesheet" href="../css/cart.css">
+  <link rel="stylesheet" href="../css/footer.css">
+</head>
+<body data-page="cart" data-root="../">
+
+  <div id="site-navbar"></div>
+
+  <main id="main">
+    <section class="page-header">
+      <div class="container">
+        <ol class="breadcrumb" aria-label="Breadcrumb">
+          <li><a href="../index.html">Beranda</a></li>
+          <li><a href="catalog.html">Katalog</a></li>
+          <li aria-current="page">Keranjang</li>
+        </ol>
+        <h1>Keranjang Sewa</h1>
+        <p>Periksa jumlah dan lama sewa sebelum lanjut ke checkout.</p>
+      </div>
+    </section>
+
+    <section class="section--tight">
+      <div class="container">
+
+                <!-- Diisi cart.js -->
+        <div class="cr-layout" id="cr-layout">
+          <div class="cr-list-wrap">
+            <div class="cr-list-head" id="cr-list-head">
+              <h2><span id="cr-count">0</span> barang</h2>
+              <button class="cr-clear" id="cr-clear" type="button">Kosongkan keranjang</button>
+            </div>
+            <ul class="cr-list" id="cr-list"></ul>
+            <a class="cr-continue" href="catalog.html">&larr; Lanjut memilih produk</a>
+          </div>
+        
+          <!-- [G16] Ringkasan harga -->
+          <aside class="cr-summary" id="cr-summary" aria-label="Ringkasan pesanan">
+            <h2>Ringkasan</h2>
+            <dl class="cr-rows">
+              <div><dt>Subtotal sewa</dt><dd id="cr-subtotal">Rp 0</dd></div>
+              <div><dt>Biaya layanan</dt><dd id="cr-fee">Rp 0</dd></div>
+            </dl>
+            <div class="cr-total"><span>Total</span><strong id="cr-total">Rp 0</strong></div>
+            <a class="btn btn-primary btn-block" id="cr-checkout" href="checkout.html">Lanjut ke Checkout</a>
+            <p class="cr-note">Harga sudah termasuk pengecekan kondisi barang. Pembayaran dilakukan setelah pesanan dikonfirmasi.</p>
+          </aside>
+        </div>
+
+        <!-- Keranjang kosong -->
+        <div class="cr-empty" id="cr-empty" hidden>
+          <div class="cr-empty-ico" id="cr-empty-ico"></div>
+          <h2>Keranjangmu masih kosong</h2>
+          <p>Yuk pilih tenda, carrier, atau perlengkapan lain untuk petualanganmu berikutnya.</p>
+          <a class="btn btn-primary" href="catalog.html">Jelajahi Katalog</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../js/utils.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/cart-store.js"></script>
+  <script src="../js/navbar.js"></script>
+  <script src="../js/footer.js"></script>
+  <script src="../js/cart.js"></script>
+</body>
+</html>
