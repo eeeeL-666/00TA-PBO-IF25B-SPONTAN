@@ -98,3 +98,23 @@
     }
     return out + '</span>';
   };
+
+    // Toast notification
+  LO.toast = function (message, type) {
+    var box = document.getElementById('lo-toast');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'lo-toast';
+      box.setAttribute('aria-live', 'polite');
+      document.body.appendChild(box);
+    }
+    var item = document.createElement('div');
+    item.className = 'lo-toast-item' + (type ? ' is-' + type : '');
+    item.setAttribute('role', 'status');
+    item.textContent = message;
+    box.appendChild(item);
+    setTimeout(function () {
+      item.classList.add('is-leaving');
+      setTimeout(function () { if (item.parentNode) item.parentNode.removeChild(item); }, 320);
+    }, 2800);
+  };
