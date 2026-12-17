@@ -45,3 +45,28 @@
         '<li><a href="catalog.html?category=' + p.category + '">' + LO.escapeHtml(LO.categoryName(p.category)) + '</a></li>' +
         '<li aria-current="page">' + LO.escapeHtml(p.name) + '</li>';
     }
+
+    // Thumbnail galeri
+    var thumbs = p.images.map(function (src, i) {
+      return '<button class="pd-thumb' + (i === 0 ? ' is-active' : '') + '" type="button" data-i="' + i + '" aria-label="Foto ' + (i + 1) + '">' +
+        '<img src="' + LO.url(src) + '" alt="" loading="lazy"></button>';
+    }).join('');
+
+    root.innerHTML =
+      '<div class="pd-grid">' +
+        '<div class="pd-gallery">' +
+          '<div class="pd-main"><img id="pd-main-img" src="' + LO.url(p.images[0]) + '" alt="' + LO.escapeHtml(p.name) + '">' +
+            (p.badge ? '<span class="badge pd-badge">' + LO.escapeHtml(p.badge) + '</span>' : '') +
+            '<button class="pd-nav pd-nav--prev" type="button" data-dir="-1" aria-label="Foto sebelumnya">&#8249;</button>' +
+            '<button class="pd-nav pd-nav--next" type="button" data-dir="1" aria-label="Foto berikutnya">&#8250;</button>' +
+          '</div>' +
+          '<div class="pd-thumbs" id="pd-thumbs">' + thumbs + '</div>' +
+        '</div>' +
+
+        '<div class="pd-info">' +
+          '<span class="eyebrow">' + LO.escapeHtml(LO.categoryName(p.category)) + '</span>' +
+          '<h1 class="pd-title">' + LO.escapeHtml(p.name) + '</h1>' +
+          '<div class="pd-rate">' + LO.stars(p.rating) + '<span>' + p.rating.toFixed(1) + ' · ' + p.reviews + ' ulasan</span>' +
+            '<span class="pc-stock ' + st.cls + '">' + st.text + '</span></div>' +
+          '<div class="pd-price">' + LO.formatRupiah(p.price) + '<small>/ hari</small></div>' +
+          '<p class="pd-desc">' + LO.escapeHtml(p.description) + '</p>' +
