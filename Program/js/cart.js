@@ -42,3 +42,22 @@
     days: function (it) {
       return Math.max(1, LO.diffDays(it.start, it.end));
     },
+
+     // Tambah ke keranjang (gabung jika produk & tanggal sama)
+    add: function (id, qty, start, end) {
+      var p = LO.getProduct(id);
+      if (!p) return { ok: false, message: 'Produk tidak ditemukan.' };
+      qty = parseInt(qty, 10) || 1;
+      var found = null;
+      items.forEach(function (it) {
+        if (it.id === id && it.start === start && it.end === end) found = it;
+      });
+      var current = found ? found.qty : 0;
+      if (current + qty > p.stock) {
+        return { ok: false, message: 'Stok ' + p.name + ' hanya tersedia ' + p.stock + ' unit.' };
+      }
+      if (found) found.qty += qty;
+      else items.push({ uid: uid(), id: id, qty: qty, start: start, end: end });
+      save();
+      return { ok: true };
+    },
