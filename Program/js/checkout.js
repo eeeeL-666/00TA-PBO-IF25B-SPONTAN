@@ -56,3 +56,9 @@
       renderSummary();
     }
   }
+
+    // Buat kode pesanan
+  function orderCode() {
+    var d = LO.todayISO().replace(/-/g, '');
+    return 'LO-' + d + '-' + String(Math.floor(1000 + Math.random() * 9000));
+  }
