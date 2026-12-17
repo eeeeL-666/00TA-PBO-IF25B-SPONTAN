@@ -36,3 +36,12 @@
 .ab-value svg { width: 26px; height: 26px; }
 .ab-value h3 { margin-bottom: 6px; font-size: 1.05rem; font-weight: 700; }
 .ab-value p { font-size: .9rem; color: var(--muted); }
+
+/* ===== Tim ===== */
+.ab-team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; max-width: 860px; margin-inline: auto; }
+.ab-member { padding: 30px 20px; text-align: center; background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.ab-avatar { display: grid; place-items: center; width: 72px; height: 72px; margin: 0 auto 14px; border-radius: 50%; background: var(--forest); color: var(--orange); font-size: 1.4rem; font-weight: 800; }
+.ab-member h3 { font-size: 1.1rem; font-weight: 800; }
+.ab-member p { margin-top: 4px; font-size: .86rem; color: var(--muted); }
+.ab-cta { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 48px; padding: 32px 40px; border-radius: var(--radius-lg); background: var(--forest); }
+.ab-cta h3 { color: var(--white); font-size: 1.3rem; font-weight: 800; }
