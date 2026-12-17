@@ -13,3 +13,17 @@
   content: "✓"; position: absolute; left: 0; top: 1px; display: grid; place-items: center; width: 22px; height: 22px;
   border-radius: 50%; background: var(--forest); color: var(--white); font-size: .72rem; font-weight: 800;
 }
+
+/* ===== Visi & misi ===== */
+.ab-vm { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px; }
+.ab-vision, .ab-mission { padding: 36px; border-radius: var(--radius-lg); }
+.ab-vision { background: var(--forest); color: var(--white); }
+.ab-vision p { font-size: 1.15rem; line-height: 1.7; }
+.ab-mission { background: var(--cream); border: 1px solid var(--line); }
+.ab-tag { display: inline-block; margin-bottom: 14px; padding: 5px 14px; border-radius: 999px; font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; background: var(--orange); color: var(--white); }
+.ab-mission ol { counter-reset: m; display: flex; flex-direction: column; gap: 14px; }
+.ab-mission li { counter-increment: m; position: relative; padding-left: 44px; }
+.ab-mission li::before {
+  content: counter(m); position: absolute; left: 0; top: -2px; display: grid; place-items: center; width: 30px; height: 30px;
+  border-radius: 50%; background: var(--forest); color: var(--white); font-weight: 800; font-size: .85rem;
+}
