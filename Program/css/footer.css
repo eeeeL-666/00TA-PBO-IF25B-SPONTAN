@@ -12,7 +12,7 @@
 .ft-contact li { display: flex; gap: 10px; align-items: flex-start; font-size: .92rem; }
 .ft-contact svg { flex-shrink: 0; width: 18px; height: 18px; margin-top: 3px; color: var(--orange); }
 
-/* ===== [A20] Newsletter ===== */
+/* ===== Newsletter ===== */
 .ft-news { display: flex; gap: 8px; margin-top: 22px; max-width: 380px; }
 .ft-news-input {
   flex: 1; min-width: 0; padding: 12px 16px; border: 1.5px solid rgba(255, 255, 255, .18);
@@ -31,3 +31,14 @@
 
 .ft-bottom { border-top: 1px solid rgba(255, 255, 255, .1); padding: 20px 0; font-size: .84rem; }
 .ft-bottom .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+/* ===== Responsive footer ===== */
+@media (max-width: 960px) {
+  .ft-grid { grid-template-columns: 1fr 1fr; gap: 36px; padding: 52px 0 36px; }
+  .ft-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .ft-grid { grid-template-columns: 1fr; }
+  .ft-news { flex-direction: column; }
+  .ft-bottom .container { flex-direction: column; text-align: center; }
+}
