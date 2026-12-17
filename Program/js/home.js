@@ -23,3 +23,56 @@
       el.setAttribute('aria-label', 'Rating ' + n + ' dari 5');
     });
   }
+
+    // Slider testimoni: tombol, titik, swipe, autoplay
+  function initTestimonials() {
+    var root = document.getElementById('hm-tm');
+    var track = document.getElementById('hm-tm-track');
+    if (!root || !track) return;
+    var slides = track.children;
+    var dotsBox = document.getElementById('hm-tm-dots');
+    var index = 0;
+    var timer = null;
+
+    for (var i = 0; i < slides.length; i++) {
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'hm-tm-dot';
+      dot.setAttribute('role', 'tab');
+      dot.setAttribute('aria-label', 'Testimoni ' + (i + 1));
+      dot.setAttribute('data-i', i);
+      dotsBox.appendChild(dot);
+    }
+
+    function go(n) {
+      index = (n + slides.length) % slides.length;
+      track.style.transform = 'translateX(' + (-100 * index) + '%)';
+      LO.qsa('.hm-tm-dot', dotsBox).forEach(function (d, k) {
+        d.classList.toggle('is-active', k === index);
+        d.setAttribute('aria-selected', k === index ? 'true' : 'false');
+      });
+    }
+    function start() { stop(); timer = setInterval(function () { go(index + 1); }, 6000); }
+    function stop() { if (timer) clearInterval(timer); timer = null; }
+
+    document.getElementById('hm-tm-prev').addEventListener('click', function () { go(index - 1); start(); });
+    document.getElementById('hm-tm-next').addEventListener('click', function () { go(index + 1); start(); });
+    dotsBox.addEventListener('click', function (e) {
+      var b = e.target.closest('.hm-tm-dot');
+      if (b) { go(parseInt(b.getAttribute('data-i'), 10)); start(); }
+    });
+    root.addEventListener('mouseenter', stop);
+    root.addEventListener('mouseleave', start);
+
+    var x0 = null;
+    root.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; stop(); }, { passive: true });
+    root.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
+      x0 = null; start();
+    });
+
+    go(0);
+    start();
+  }
