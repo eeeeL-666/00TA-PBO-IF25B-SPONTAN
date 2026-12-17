@@ -11,3 +11,15 @@
     var m = /[?&]id=([^&]*)/.exec(window.location.search);
     return m ? decodeURIComponent(m[1]) : '';
   }
+
+    // State produk tidak ditemukan
+  function renderNotFound() {
+    document.title = 'Produk tidak ditemukan — LongOutdoor';
+    root.innerHTML =
+      '<div class="pd-missing">' +
+        '<div class="pd-missing-ico">' + LO.icons.search + '</div>' +
+        '<h1>Produk tidak ditemukan</h1>' +
+        '<p>Tautan yang kamu buka tidak cocok dengan produk mana pun. Mungkin produknya sudah tidak tersedia.</p>' +
+        '<a class="btn btn-primary" href="catalog.html">Kembali ke Katalog</a>' +
+      '</div>';
+  }
