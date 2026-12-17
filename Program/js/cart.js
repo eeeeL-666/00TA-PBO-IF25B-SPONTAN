@@ -111,3 +111,12 @@
       return items.reduce(function (max, it) { return !max || it.end > max ? it.end : max; }, '');
     }
   });
+
+    // Sinkron antar tab browser
+  window.addEventListener('storage', function (e) {
+    if (e.key === KEY) {
+      items = load();
+      try { window.dispatchEvent(new CustomEvent('lo:cart-updated')); } catch (err) { /* abaikan */ }
+    }
+  });
+})();
