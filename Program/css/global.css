@@ -1,0 +1,29 @@
+/* ==== Design tokens ===== */
+:root {
+  --forest: #173F35;
+  --dark: #102D27;
+  --sage: #A8B8A0;
+  --cream: #F5F3EA;
+  --white: #FFFFFF;
+  --charcoal: #252A27;
+  --orange: #D58A46;
+
+  --orange-dark: #B9722F;
+  --sage-light: #E4EAE0;
+  --muted: #66706A;
+  --line: #E1DDCE;
+  --danger: #C0392B;
+  --success: #2E7D5B;
+
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --shadow-sm: 0 2px 8px rgba(16, 45, 39, .08);
+  --shadow: 0 12px 32px rgba(16, 45, 39, .12);
+  --shadow-lg: 0 24px 60px rgba(16, 45, 39, .2);
+
+  --font: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --container: 1200px;
+  --nav-h: 72px;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
