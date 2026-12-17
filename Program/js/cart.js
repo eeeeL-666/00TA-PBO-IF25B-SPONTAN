@@ -82,3 +82,50 @@
       render();
     }
   }
+  // Ketik jumlah manual
+  function onListChange(e) {
+    var input = e.target.closest('input[data-act="input"]');
+    if (!input) return;
+    var uid = input.closest('.cr-item').getAttribute('data-uid');
+    var res = LO.cart.setQty(uid, input.value);
+    if (!res.ok && res.message) LO.toast(res.message, 'error');
+    render();
+  }
+
+  function init() {
+    el.layout = document.getElementById('cr-layout');
+    el.empty = document.getElementById('cr-empty');
+    el.list = document.getElementById('cr-list');
+    el.count = document.getElementById('cr-count');
+    el.subtotal = document.getElementById('cr-subtotal');
+    el.fee = document.getElementById('cr-fee');
+    el.total = document.getElementById('cr-total');
+    if (!el.list) return;
+
+    document.getElementById('cr-empty-ico').innerHTML = LO.icons.cart;
+    el.list.addEventListener('click', onListClick);
+    el.list.addEventListener('change', onListChange);
+
+    var clear = document.getElementById('cr-clear');
+    var clearArmed = false;
+    clear.addEventListener('click', function () {
+      if (!clearArmed) {
+        clearArmed = true;
+        clear.textContent = 'Klik lagi untuk mengosongkan';
+        setTimeout(function () { clearArmed = false; clear.textContent = 'Kosongkan keranjang'; }, 3000);
+        return;
+      }
+      LO.cart.clear();
+      clearArmed = false;
+      clear.textContent = 'Kosongkan keranjang';
+      LO.toast('Keranjang dikosongkan');
+      render();
+    });
+
+    window.addEventListener('lo:cart-updated', render);
+    render();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
