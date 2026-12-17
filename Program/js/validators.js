@@ -39,3 +39,22 @@
       return function (v, field) { return field && field.checked ? '' : (msg || 'Centang kolom ini untuk melanjutkan.'); };
     }
   };
+
+// Tampilkan / hapus pesan error pada .field
+  function setState(field, msg) {
+    var wrap = field.closest('.field');
+    if (!wrap) return;
+    var out = wrap.querySelector('.field-error');
+    wrap.classList.toggle('has-error', !!msg);
+    wrap.classList.toggle('is-valid', !msg && !!String(field.value || '').trim() && field.type !== 'checkbox');
+    field.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    if (out) out.textContent = msg || '';
+  }
+
+  function checkField(field, rules) {
+    for (var i = 0; i < rules.length; i++) {
+      var msg = rules[i](field.type === 'checkbox' ? field.checked : field.value, field);
+      if (msg) return msg;
+    }
+    return '';
+  }
