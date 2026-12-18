@@ -65,3 +65,14 @@
 
     writeUrl();
   }
+  //  Reset seluruh filter
+  function resetAll() {
+    state.q = '';
+    state.category = 'all';
+    state.maxPrice = 0;
+    state.sort = 'default';
+    searchCtl.set('');
+    priceCtl.set(0);
+    el.sort.value = 'default';
+    apply(true);
+  }
