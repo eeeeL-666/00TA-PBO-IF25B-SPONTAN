@@ -85,3 +85,33 @@
       description: 'Hammock parasut berkapasitas hingga 200 kg. Dilengkapi tree strap yang melindungi pohon, dua karabiner aluminium, dan kantong kecil yang mudah dibawa.',
       specs: { Kapasitas: '2 orang / 200 kg', Berat: '0,6 kg', Bahan: 'Nylon parasut', Ukuran: '300 × 200 cm', Aksesori: 'Tree strap + karabiner' }
     },
+
+    // Produk 10–18 (alat masak, penerangan, aksesori)
+    {
+      id: 'stove-windproof', name: 'Kompor Windproof Mini', category: 'alat-masak', price: 20000, stock: 11,
+      badge: null, rating: 4.7, reviews: 109, featured: true, images: img('stove-windproof'),
+      short: 'Kompor portable tahan angin, hemat gas, dan mudah dilipat.',
+      description: 'Kompor mini dengan pelindung angin sehingga api lebih stabil di ketinggian. Kaki lipat menopang nesting hingga 2 kg dan ignition otomatis memudahkan penyalaan.',
+      specs: { 'Bahan bakar': 'Gas kaleng (butane/propane)', Output: '2800 W', Berat: '0,3 kg', Fitur: 'Piezo ignition, windshield', Catatan: 'Gas tidak termasuk' }
+    },
+    {
+      id: 'nesting-cookset', name: 'Nesting Cookset 4 Pcs', category: 'alat-masak', price: 22000, stock: 10,
+      badge: null, rating: 4.6, reviews: 80, featured: false, images: img('nesting-cookset'),
+      short: 'Set panci, wajan, dan mangkok dari aluminium anodized.',
+      description: 'Satu set panci bertumpuk yang hemat ruang. Gagang lipat tahan panas dan permukaan anodized membuat pembersihan lebih mudah setelah memasak.',
+      specs: { Isi: '2 panci, 1 wajan, 1 tutup', Bahan: 'Aluminium anodized', Kapasitas: '1,2 L dan 0,8 L', Berat: '0,65 kg', Fitur: 'Gagang lipat, tas jaring' }
+    },
+    {
+      id: 'bbq-grill', name: 'BBQ Grill Portable', category: 'alat-masak', price: 25000, stock: 6,
+      badge: null, rating: 4.4, reviews: 29, featured: false, images: img('bbq-grill'),
+      short: 'Panggangan lipat stainless steel untuk camping bersama teman.',
+      description: 'Grill lipat dengan kaki stabil dan tas pembawa. Cocok untuk arang maupun briket, ukuran cukup untuk 4–5 porsi sekali bakar.',
+      specs: { Bahan: 'Stainless steel', Ukuran: '45 × 30 × 25 cm', Berat: '1,8 kg', 'Bahan bakar': 'Arang / briket', Fitur: 'Kaki lipat, tas pembawa' }
+    },
+    {
+      id: 'lantern-led', name: 'Lentera LED Camping', category: 'penerangan', price: 15000, stock: 18,
+      badge: 'Hemat', rating: 4.8, reviews: 141, featured: true, images: img('lantern-led'),
+      short: 'Lentera LED isi ulang dengan tiga mode cahaya dan gantungan.',
+      description: 'Lentera terang 300 lumen dengan mode warm, white, dan SOS. Baterai isi ulang USB-C bertahan hingga 12 jam dan dapat digantung di tenda.',
+      specs: { Cahaya: '300 lumen', Baterai: '3000 mAh USB-C', 'Waktu nyala': 'Hingga 12 jam', Mode: 'Warm / White / SOS', Berat: '0,28 kg', 'Tahan air': 'IPX4' }
+    },
