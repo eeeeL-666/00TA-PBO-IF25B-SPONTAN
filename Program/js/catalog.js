@@ -89,3 +89,28 @@
     btn.innerHTML = LO.icons.check;
     setTimeout(function () { btn.classList.remove('is-done'); btn.innerHTML = LO.icons.cart; }, 1500);
   }
+
+    //  Drawer filter di mobile
+  function setDrawer(open) {
+    el.sidebar.classList.toggle('is-open', open);
+    el.overlay.classList.toggle('is-open', open);
+    document.body.classList.toggle('nv-lock', open);
+  }
+
+  function init() {
+    el.cats = document.getElementById('cg-cats');
+    el.grid = document.getElementById('cg-grid');
+    el.count = document.getElementById('cg-count');
+    el.empty = document.getElementById('cg-empty');
+    el.moreWrap = document.getElementById('cg-more-wrap');
+    el.sort = document.getElementById('cg-sort');
+    el.sidebar = document.getElementById('cg-sidebar');
+    el.overlay = document.getElementById('cg-overlay');
+    if (!el.grid || !LO.products) return;
+
+    document.querySelector('.cg-search-ico').innerHTML = LO.icons.search;
+    document.getElementById('cg-empty-ico').innerHTML = LO.icons.search;
+    document.getElementById('cg-filter-open').innerHTML = LO.icons.filter + ' Filter';
+
+    LO.sorting.fillSelect(el.sort);
+    readUrl();
