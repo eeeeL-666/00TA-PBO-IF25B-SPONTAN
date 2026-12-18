@@ -16,3 +16,10 @@
 .cg-block { padding-bottom: 22px; margin-bottom: 22px; border-bottom: 1px solid var(--line); }
 .cg-block h3 { margin-bottom: 14px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .cg-cats { display: flex; flex-direction: column; gap: 4px; }
+.cg-cat {
+  display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 12px;
+  border: 0; border-radius: var(--radius-sm); background: transparent; text-align: left;
+  font-size: .92rem; font-weight: 600; color: var(--charcoal); transition: background .2s, color .2s;
+}
+.cg-cat:hover { background: var(--sage-light); }
+.cg-cat.is-active { background: var(--forest); color: var(--white); }
