@@ -50,3 +50,8 @@
 
     var visible = list.slice(0, state.limit);
     el.grid.innerHTML = visible.map(LO.renderProductCard).join('');
+
+    //  Jumlah hasil
+    el.count.innerHTML = list.length
+      ? 'Menampilkan <strong>' + visible.length + '</strong> dari <strong>' + list.length + '</strong> produk'
+      : 'Tidak ada produk yang cocok';
