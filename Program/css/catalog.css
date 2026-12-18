@@ -23,3 +23,10 @@
 }
 .cg-cat:hover { background: var(--sage-light); }
 .cg-cat.is-active { background: var(--forest); color: var(--white); }
+
+/* =====  Counter kategori ===== */
+.cg-cat b {
+  min-width: 26px; padding: 2px 8px; border-radius: 999px; font-size: .75rem; text-align: center;
+  background: var(--sage-light); color: var(--forest);
+}
+.cg-cat.is-active b { background: rgba(255, 255, 255, .2); color: var(--white); }
