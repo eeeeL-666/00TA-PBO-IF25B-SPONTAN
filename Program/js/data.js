@@ -19,3 +19,56 @@
       'assets/images/products/' + slug + '-3.svg'
     ];
   }
+
+  //  Produk 1–9 (id, nama, kategori, harga, stok, gambar)
+  // Field tambahan: badge, rating, reviews, short, description, specs, featured
+  LO.products = [
+    {
+      id: 'forester-2p', name: 'Tenda Dome Forester 2P', category: 'tenda', price: 45000, stock: 8,
+      badge: 'Terlaris', rating: 4.8, reviews: 126, featured: true, images: img('forester-2p'),
+      short: 'Tenda dome ringan untuk 2 orang, cocok untuk pendakian akhir pekan.',
+      description: 'Forester 2P adalah tenda dome double layer yang ringan dan cepat dipasang. Flysheet anti air dengan rating 3000 mm menjaga bagian dalam tetap kering saat hujan, sementara ventilasi samping mengurangi embun. Kantong penyimpanan kecil ada di sisi dalam untuk senter dan ponsel.',
+      specs: { Kapasitas: '2 orang', Berat: '2,3 kg', Bahan: 'Polyester 190T, ripstop', 'Tahan air': '3000 mm', Ukuran: '210 × 130 × 105 cm', 'Waktu pasang': '± 5 menit' }
+    },
+    {
+      id: 'ridge-4p', name: 'Tenda A-Frame Ridge 4P', category: 'tenda', price: 75000, stock: 5,
+      badge: 'Favorit Keluarga', rating: 4.7, reviews: 88, featured: true, images: img('ridge-4p'),
+      short: 'Tenda kapasitas 4 orang dengan ruang tinggi dan dua pintu.',
+      description: 'Ridge 4P menawarkan ruang berdiri yang lega untuk kelompok kecil. Kerangka aluminium kuat menghadapi angin, dilengkapi dua pintu dan vestibule untuk menyimpan carrier serta sepatu.',
+      specs: { Kapasitas: '4 orang', Berat: '4,6 kg', Bahan: 'Polyester 210T + PU', 'Tahan air': '3000 mm', Ukuran: '240 × 210 × 150 cm', Rangka: 'Aluminium 9 mm' }
+    },
+    {
+      id: 'basecamp-6p', name: 'Tenda Tunnel Basecamp 6P', category: 'tenda', price: 110000, stock: 3,
+      badge: null, rating: 4.6, reviews: 41, featured: false, images: img('basecamp-6p'),
+      short: 'Tenda tunnel besar untuk 6 orang, ideal untuk camping ground.',
+      description: 'Basecamp 6P dirancang untuk camping keluarga dan komunitas. Ruang tidur terpisah dari area duduk, dengan jendela mesh besar untuk sirkulasi udara. Pemasangan disarankan oleh dua orang.',
+      specs: { Kapasitas: '6 orang', Berat: '7,8 kg', Bahan: 'Polyester 190T', 'Tahan air': '2500 mm', Ukuran: '420 × 240 × 190 cm', 'Waktu pasang': '± 12 menit' }
+    },
+    {
+      id: 'trailmaster-60', name: 'Carrier Trailmaster 60L', category: 'tas-carrier', price: 40000, stock: 10,
+      badge: 'Terlaris', rating: 4.8, reviews: 154, featured: true, images: img('trailmaster-60'),
+      short: 'Carrier 60 liter dengan back system ergonomis dan rain cover.',
+      description: 'Trailmaster 60L cocok untuk pendakian 2–4 hari. Back system berventilasi, hip belt empuk, dan rain cover bawaan membuat beban terasa lebih ringan dan barang tetap aman dari hujan.',
+      specs: { Kapasitas: '60 liter', Berat: '1,9 kg', Bahan: 'Cordura 600D', 'Panjang punggung': '45–55 cm (adjustable)', Fitur: 'Rain cover, kantong botol, tali trekking pole' }
+    },
+    {
+      id: 'summit-80', name: 'Carrier Summit 80L', category: 'tas-carrier', price: 50000, stock: 6,
+      badge: null, rating: 4.7, reviews: 63, featured: false, images: img('summit-80'),
+      short: 'Carrier 80 liter untuk ekspedisi panjang dan perlengkapan banyak.',
+      description: 'Summit 80L memiliki kompartemen bawah terpisah untuk sleeping bag, saku atas yang dapat dilepas sebagai tas kecil, dan rangka internal untuk menyalurkan beban ke pinggul.',
+      specs: { Kapasitas: '80 liter', Berat: '2,4 kg', Bahan: 'Cordura 600D', Rangka: 'Aluminium internal', Fitur: 'Rain cover, saku atas lepas, hydration port' }
+    },
+    {
+      id: 'daypack-25', name: 'Daypack Rimba 25L', category: 'tas-carrier', price: 20000, stock: 12,
+      badge: 'Hemat', rating: 4.5, reviews: 72, featured: false, images: img('daypack-25'),
+      short: 'Tas harian 25 liter untuk tektok, trekking singkat, dan perjalanan.',
+      description: 'Daypack ringan dengan kompartemen utama luas, saku laptop 14 inci, serta strap dada untuk menjaga tas tetap stabil saat berjalan.',
+      specs: { Kapasitas: '25 liter', Berat: '0,8 kg', Bahan: 'Nylon 420D', Fitur: 'Saku laptop 14", strap dada, rain cover' }
+    },
+    {
+      id: 'mummy-bag', name: 'Sleeping Bag Mummy Warm', category: 'perlengkapan-tidur', price: 25000, stock: 14,
+      badge: 'Terlaris', rating: 4.9, reviews: 203, featured: true, images: img('mummy-bag'),
+      short: 'Sleeping bag model mummy hangat hingga suhu 5°C.',
+      description: 'Isian hollow fiber yang hangat dan cepat kering. Model mummy dengan penutup kepala menjaga panas tubuh, dilengkapi resleting dua arah dan kantong kompresi.',
+      specs: { Model: 'Mummy', 'Suhu nyaman': '10°C', 'Suhu ekstrem': '5°C', Berat: '1,3 kg', Bahan: 'Polyester + hollow fiber', Ukuran: '210 × 80 cm' }
+    },
