@@ -73,3 +73,14 @@
 /* ===== Muat lebih banyak ===== */
 .cg-more { margin-top: 34px; text-align: center; }
 .cg-more[hidden] { display: none; }
+
+/* ===== Responsive katalog + drawer filter mobile ===== */
+@media (max-width: 1100px) { .cg-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 900px) {
+  .cg-layout { grid-template-columns: 1fr; }
+  .cg-filter-open { display: inline-flex; }
+  .cg-sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0; z-index: 1100; width: min(330px, 88vw);
+    overflow-y: auto; border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    transform: translateX(-105%); visibility: hidden; transition: transform .35s var(--ease), visibility .35s;
+  }
