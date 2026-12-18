@@ -19,3 +19,15 @@
     if (sort && LO.sorting.isValid(sort)) state.sort = sort;
     if (max > 0) state.maxPrice = max;
   }
+   // Tulis state ke URL tanpa reload
+  function writeUrl() {
+    var params = new URLSearchParams();
+    if (state.q) params.set('q', state.q);
+    if (state.category !== 'all') params.set('category', state.category);
+    if (state.sort !== 'default') params.set('sort', state.sort);
+    if (state.maxPrice) params.set('max', state.maxPrice);
+    var qs = params.toString();
+    try {
+      window.history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : ''));
+    } catch (e) { /* file:// pada beberapa browser — abaikan */ }
+  }
