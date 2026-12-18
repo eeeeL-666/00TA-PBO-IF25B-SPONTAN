@@ -115,3 +115,38 @@
       description: 'Lentera terang 300 lumen dengan mode warm, white, dan SOS. Baterai isi ulang USB-C bertahan hingga 12 jam dan dapat digantung di tenda.',
       specs: { Cahaya: '300 lumen', Baterai: '3000 mAh USB-C', 'Waktu nyala': 'Hingga 12 jam', Mode: 'Warm / White / SOS', Berat: '0,28 kg', 'Tahan air': 'IPX4' }
     },
+    id: 'headlamp-600', name: 'Headlamp 600 Lumen', category: 'penerangan', price: 12000, stock: 20,
+      badge: null, rating: 4.7, reviews: 118, featured: false, images: img('headlamp-600'),
+      short: 'Headlamp terang dengan sensor gerak dan baterai isi ulang.',
+      description: 'Headlamp 600 lumen dengan lima mode dan sensor gelombang tangan. Tali kepala elastis nyaman dipakai berjam-jam saat summit attack malam hari.',
+      specs: { Cahaya: '600 lumen', Baterai: '1200 mAh USB', 'Waktu nyala': '6–30 jam', Mode: '5 mode + sensor', Berat: '0,09 kg', 'Tahan air': 'IPX5' }
+    },
+    {
+      id: 'flashlight-rech', name: 'Senter LED Rechargeable', category: 'penerangan', price: 10000, stock: 16,
+      badge: null, rating: 4.3, reviews: 46, featured: false, images: img('flashlight-rech'),
+      short: 'Senter aluminium kecil dengan zoom fokus dan jangkauan jauh.',
+      description: 'Senter tahan banting dengan fitur zoom. Jangkauan hingga 250 meter dan dapat diisi ulang melalui kabel USB.',
+      specs: { Cahaya: '800 lumen', Jangkauan: '250 meter', Baterai: '18650 Li-ion', Bahan: 'Aluminium alloy', Berat: '0,2 kg' }
+    },
+    {
+      id: 'trekking-pole', name: 'Trekking Pole (sepasang)', category: 'aksesori', price: 18000, stock: 14,
+      badge: 'Terlaris', rating: 4.8, reviews: 167, featured: true, images: img('trekking-pole'),
+      short: 'Sepasang trekking pole aluminium, ringan dan bisa dilipat 3 bagian.',
+      description: 'Mengurangi beban pada lutut saat turunan dan menjaga keseimbangan di jalur licin. Pegangan karet busa nyaman, panjang dapat diatur 65–135 cm.',
+      specs: { Bahan: 'Aluminium 7075', Panjang: '65–135 cm', Berat: '0,5 kg / pasang', Sistem: 'Flick-lock 3 bagian', Fitur: 'Tali tangan, ujung karbida' }
+    },
+    {
+      id: 'poncho-ripstop', name: 'Jas Hujan Poncho Ripstop', category: 'aksesori', price: 10000, stock: 22,
+      badge: null, rating: 4.4, reviews: 58, featured: false, images: img('poncho-ripstop'),
+      short: 'Poncho tahan air yang menutup tubuh dan carrier sekaligus.',
+      description: 'Poncho ripstop yang cukup lebar untuk menutup carrier. Dilengkapi tudung dengan tali serut dan kancing samping.',
+      specs: { Bahan: 'Ripstop 210T PU', Ukuran: 'Panjang 140 cm', Berat: '0,35 kg', Fitur: 'Tudung, kancing samping' }
+    },
+    {
+      id: 'chair-ultralight', name: 'Kursi Lipat Ultralight', category: 'aksesori', price: 18000, stock: 9,
+      badge: 'Baru', rating: 4.6, reviews: 33, featured: false, images: img('chair-ultralight'),
+      short: 'Kursi lipat ringan dengan pegangan gelas, muat di carrier.',
+      description: 'Kursi lipat dengan rangka aluminium, kapasitas hingga 110 kg. Setelah dilipat ukurannya seperti botol minum besar dan mudah dibawa.',
+      specs: { Bahan: 'Aluminium + Oxford 600D', Beban: 'Maks 110 kg', Berat: '0,95 kg', 'Ukuran lipat': '35 × 12 cm', Fitur: 'Cup holder' }
+    }
+  ];
