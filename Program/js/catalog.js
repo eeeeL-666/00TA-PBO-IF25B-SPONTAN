@@ -59,3 +59,9 @@
      //  Empty state
     el.empty.hidden = list.length !== 0;
     el.grid.hidden = list.length === 0;
+
+     //  Tombol "lebih banyak"
+    el.moreWrap.hidden = list.length <= state.limit;
+
+    writeUrl();
+  }
