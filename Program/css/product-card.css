@@ -23,3 +23,16 @@
 .pc-add { flex-shrink: 0; min-width: 42px; padding-inline: 12px; }
 .pc-add svg { flex-shrink: 0; width: 18px; height: 18px; }
 .pc-add.is-done { background: var(--success); box-shadow: none; }
+
+/* ===== Badge, rating, status stok ===== */
+.pc-badge {
+  position: absolute; top: 12px; left: 12px; padding: 4px 11px; border-radius: 999px;
+  font-size: .72rem; font-weight: 700; background: var(--orange); color: var(--white);
+}
+.pc-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.pc-rate { display: inline-flex; align-items: center; gap: 6px; }
+.pc-rate em { font-style: normal; font-size: .78rem; color: var(--muted); }
+.pc-stock { padding: 3px 9px; border-radius: 999px; font-size: .72rem; font-weight: 700; }
+.pc-stock.is-ok { background: #E2F1E8; color: var(--success); }
+.pc-stock.is-low { background: #FBEBD6; color: #A5601C; }
+.pc-stock.is-out { background: #F7DCD8; color: var(--danger); }
