@@ -36,3 +36,10 @@
 .pc-stock.is-ok { background: #E2F1E8; color: var(--success); }
 .pc-stock.is-low { background: #FBEBD6; color: #A5601C; }
 .pc-stock.is-out { background: #F7DCD8; color: var(--danger); }
+@media (max-width: 520px) {
+  .pc-body { padding: 14px 12px 16px; }
+  .pc-name { font-size: .95rem; }
+  .pc-short { display: none; }
+  .pc-foot { flex-direction: column; align-items: stretch; gap: 10px; }
+  .pc-actions .btn:first-child { flex: 1; }
+}
