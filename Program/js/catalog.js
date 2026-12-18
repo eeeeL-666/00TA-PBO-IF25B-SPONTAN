@@ -114,3 +114,50 @@
 
     LO.sorting.fillSelect(el.sort);
     readUrl();
+
+     searchCtl = LO.search.bind({
+      input: document.getElementById('cg-search'),
+      clear: document.getElementById('cg-search-clear'),
+      onChange: function (v) { state.q = v.trim(); apply(true); }
+    });
+    searchCtl.set(state.q);
+
+    priceCtl = LO.filter.bindPrice(
+      document.getElementById('cg-price'),
+      document.getElementById('cg-price-out'),
+      function (v) { state.maxPrice = v; apply(true); }
+    );
+    priceCtl.set(state.maxPrice);
+
+    LO.filter.bindCategories(el.cats, function (id) {
+      state.category = id;
+      apply(true);
+      setDrawer(false);
+    });
+
+    el.sort.value = state.sort;
+    el.sort.addEventListener('change', function () { state.sort = el.sort.value; apply(true); });
+
+    document.getElementById('cg-more').addEventListener('click', function () {
+      state.limit += PAGE_SIZE;
+      apply(false);
+    });
+    document.getElementById('cg-reset').addEventListener('click', function () { resetAll(); setDrawer(false); });
+    document.getElementById('cg-reset-empty').addEventListener('click', resetAll);
+    el.grid.addEventListener('click', function (e) {
+      var btn = e.target.closest('.pc-add');
+      if (btn) quickAdd(btn);
+    });
+
+    document.getElementById('cg-filter-open').addEventListener('click', function () { setDrawer(true); });
+    document.getElementById('cg-filter-close').addEventListener('click', function () { setDrawer(false); });
+    el.overlay.addEventListener('click', function () { setDrawer(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setDrawer(false); });
+
+    apply(true);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
