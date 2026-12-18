@@ -1,8 +1,13 @@
+/* ==========================================================================
+   LongOutdoor — data.js  (data produk dummy)
+   Pemilik: Ajijah  |  Commit terkait: J03, J04, J05, J06
+   Harga = rental per hari (Rupiah). Gambar = path relatif dari root proyek.
+   ========================================================================== */
 (function () {
   'use strict';
   var LO = (window.LO = window.LO || {});
 
-  //  Kategori produk
+  // [J03] Kategori produk
   LO.categories = [
     { id: 'tenda', name: 'Tenda', image: 'assets/images/categories/tenda.svg', desc: 'Dome, A-frame, hingga family tent' },
     { id: 'tas-carrier', name: 'Tas & Carrier', image: 'assets/images/categories/tas-carrier.svg', desc: 'Carrier 60L–80L dan daypack' },
@@ -20,8 +25,8 @@
     ];
   }
 
-  //  Produk 1–9 (id, nama, kategori, harga, stok, gambar)
-  // Field tambahan: badge, rating, reviews, short, description, specs, featured
+  // [J03] Produk 1–9 (id, nama, kategori, harga, stok, gambar)
+  // [J05] Field tambahan: badge, rating, reviews, short, description, specs, featured
   LO.products = [
     {
       id: 'forester-2p', name: 'Tenda Dome Forester 2P', category: 'tenda', price: 45000, stock: 8,
@@ -72,7 +77,8 @@
       description: 'Isian hollow fiber yang hangat dan cepat kering. Model mummy dengan penutup kepala menjaga panas tubuh, dilengkapi resleting dua arah dan kantong kompresi.',
       specs: { Model: 'Mummy', 'Suhu nyaman': '10°C', 'Suhu ekstrem': '5°C', Berat: '1,3 kg', Bahan: 'Polyester + hollow fiber', Ukuran: '210 × 80 cm' }
     },
-     id: 'sleeping-pad', name: 'Sleeping Pad Ultralight', category: 'perlengkapan-tidur', price: 15000, stock: 15,
+    {
+      id: 'sleeping-pad', name: 'Sleeping Pad Ultralight', category: 'perlengkapan-tidur', price: 15000, stock: 15,
       badge: null, rating: 4.6, reviews: 94, featured: false, images: img('sleeping-pad'),
       short: 'Matras gulung ringan dengan lapisan aluminium penahan dingin.',
       description: 'Matras ini melindungi dari dingin dan lembap tanah. Permukaan bergelombang memberi kenyamanan lebih, dan bisa digulung kecil untuk dipasang di luar carrier.',
@@ -85,8 +91,7 @@
       description: 'Hammock parasut berkapasitas hingga 200 kg. Dilengkapi tree strap yang melindungi pohon, dua karabiner aluminium, dan kantong kecil yang mudah dibawa.',
       specs: { Kapasitas: '2 orang / 200 kg', Berat: '0,6 kg', Bahan: 'Nylon parasut', Ukuran: '300 × 200 cm', Aksesori: 'Tree strap + karabiner' }
     },
-
-    // Produk 10–18 (alat masak, penerangan, aksesori)
+    // [J04] Produk 10–18 (alat masak, penerangan, aksesori)
     {
       id: 'stove-windproof', name: 'Kompor Windproof Mini', category: 'alat-masak', price: 20000, stock: 11,
       badge: null, rating: 4.7, reviews: 109, featured: true, images: img('stove-windproof'),
@@ -115,7 +120,8 @@
       description: 'Lentera terang 300 lumen dengan mode warm, white, dan SOS. Baterai isi ulang USB-C bertahan hingga 12 jam dan dapat digantung di tenda.',
       specs: { Cahaya: '300 lumen', Baterai: '3000 mAh USB-C', 'Waktu nyala': 'Hingga 12 jam', Mode: 'Warm / White / SOS', Berat: '0,28 kg', 'Tahan air': 'IPX4' }
     },
-    id: 'headlamp-600', name: 'Headlamp 600 Lumen', category: 'penerangan', price: 12000, stock: 20,
+    {
+      id: 'headlamp-600', name: 'Headlamp 600 Lumen', category: 'penerangan', price: 12000, stock: 20,
       badge: null, rating: 4.7, reviews: 118, featured: false, images: img('headlamp-600'),
       short: 'Headlamp terang dengan sensor gerak dan baterai isi ulang.',
       description: 'Headlamp 600 lumen dengan lima mode dan sensor gelombang tangan. Tali kepala elastis nyaman dipakai berjam-jam saat summit attack malam hari.',
@@ -150,7 +156,8 @@
       specs: { Bahan: 'Aluminium + Oxford 600D', Beban: 'Maks 110 kg', Berat: '0,95 kg', 'Ukuran lipat': '35 × 12 cm', Fitur: 'Cup holder' }
     }
   ];
-//  Helper data
+
+  // [J06] Helper data
   LO.getProduct = function (id) {
     for (var i = 0; i < LO.products.length; i++) {
       if (LO.products[i].id === id) return LO.products[i];
@@ -181,4 +188,3 @@
     return same.concat(others).slice(0, limit || 4);
   };
 })();
-
