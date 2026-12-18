@@ -84,3 +84,20 @@
     overflow-y: auto; border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
     transform: translateX(-105%); visibility: hidden; transition: transform .35s var(--ease), visibility .35s;
   }
+.cg-sidebar.is-open { transform: none; visibility: visible; }
+  .cg-side-close { display: grid; place-items: center; }
+  .cg-overlay {
+    display: block; position: fixed; inset: 0; z-index: 1050; background: rgba(16, 45, 39, .55);
+    opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s;
+  }
+  .cg-overlay.is-open { opacity: 1; visibility: visible; }
+}
+@media (max-width: 560px) {
+  .cg-grid { gap: 12px; }
+  .cg-toolbar-row { gap: 10px; }
+  .cg-count { order: 3; flex-basis: 100%; }
+  .cg-sort { margin-left: auto; }
+  .cg-sort label { display: none; }
+  .cg-sort .select { min-width: 0; }
+}
+@media (max-width: 380px) { .cg-grid { grid-template-columns: 1fr; } }
