@@ -15,3 +15,9 @@
   function matches(p, state) {
     return matchesCategory(p, state.category) && matchesPrice(p, state.maxPrice);
   }
+  // Batas bawah/atas harga dari data
+  function priceBounds() {
+    var prices = LO.products.map(function (p) { return p.price; });
+    var max = Math.max.apply(null, prices);
+    return { min: 0, max: Math.ceil(max / 5000) * 5000 };
+  }
