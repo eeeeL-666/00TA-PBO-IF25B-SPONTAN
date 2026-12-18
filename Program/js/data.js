@@ -150,3 +150,35 @@
       specs: { Bahan: 'Aluminium + Oxford 600D', Beban: 'Maks 110 kg', Berat: '0,95 kg', 'Ukuran lipat': '35 × 12 cm', Fitur: 'Cup holder' }
     }
   ];
+//  Helper data
+  LO.getProduct = function (id) {
+    for (var i = 0; i < LO.products.length; i++) {
+      if (LO.products[i].id === id) return LO.products[i];
+    }
+    return null;
+  };
+  LO.getCategory = function (id) {
+    for (var i = 0; i < LO.categories.length; i++) {
+      if (LO.categories[i].id === id) return LO.categories[i];
+    }
+    return null;
+  };
+  LO.categoryName = function (id) {
+    var c = LO.getCategory(id);
+    return c ? c.name : id;
+  };
+  LO.productsByCategory = function (catId) {
+    return LO.products.filter(function (p) { return p.category === catId; });
+  };
+  LO.featuredProducts = function () {
+    return LO.products.filter(function (p) { return p.featured; });
+  };
+  LO.relatedProducts = function (id, limit) {
+    var p = LO.getProduct(id);
+    if (!p) return [];
+    var same = LO.products.filter(function (x) { return x.category === p.category && x.id !== id; });
+    var others = LO.products.filter(function (x) { return x.category !== p.category; });
+    return same.concat(others).slice(0, limit || 4);
+  };
+})();
+
