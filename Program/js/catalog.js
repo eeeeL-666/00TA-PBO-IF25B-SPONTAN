@@ -31,3 +31,10 @@
       window.history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : ''));
     } catch (e) { /* file:// pada beberapa browser — abaikan */ }
   }
+
+ //  Terapkan semua filter dan render
+  function apply(resetLimit) {
+    if (resetLimit) state.limit = PAGE_SIZE;
+
+    var searched = LO.products.filter(function (p) { return LO.search.matches(p, state.q); });
+    var priced = searched.filter(function (p) { return LO.filter.matchesPrice(p, state.maxPrice); });
