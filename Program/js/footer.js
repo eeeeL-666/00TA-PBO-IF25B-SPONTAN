@@ -46,15 +46,15 @@
           '<div class="ft-col">' +
             '<h3>Hubungi Kami</h3>' +
             '<ul class="ft-contact">' +
-              '<li>' + LO.icons.pin + '<span>Jl. Lintas Sumatra No. 12, Terbanggi Besar, Lampung</span></li>' +
-              '<li>' + LO.icons.phone + '<span>+62 812-3456-7890</span></li>' +
-              '<li>' + LO.icons.mail + '<span>halo@longoutdoor.id</span></li>' +
-              '<li>' + LO.icons.clock + '<span>Setiap hari 08.00 – 20.00 WIB</span></li>' +
+              '<li>' + LO.icons.pin + '<span>-</span></li>' +
+              '<li>' + LO.icons.phone + '<span>-</span></li>' +
+              '<li>' + LO.icons.mail + '<span>-</span></li>' +
+              '<li>' + LO.icons.clock + '<span>-</span></li>' +
             '</ul>' +
           '</div>' +
         '</div>' +
         '<div class="ft-bottom"><div class="container">' +
-          '<p>© ' + year + ' LongOutdoor. Proyek mahasiswa — data dan kontak hanya contoh.</p>' +
+          '<p>© ' + year + ' LongOutdoor. Proyek mahasiswa. Data dan kontak hanya contoh.</p>' +
           '<p>Dibuat oleh Angga, Ajijah &amp; Gayuh</p>' +
         '</div></div>' +
       '</footer>';
