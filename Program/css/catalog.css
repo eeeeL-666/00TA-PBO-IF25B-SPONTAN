@@ -42,3 +42,8 @@
   background: var(--white); border: 1.5px solid var(--line); border-radius: 999px; padding: 0 8px 0 18px;
   transition: border-color .2s, box-shadow .2s;
 }
+.cg-search:focus-within { border-color: var(--forest); box-shadow: 0 0 0 4px rgba(23, 63, 53, .1); }
+.cg-search-ico { display: grid; place-items: center; color: var(--muted); }
+.cg-search-ico svg { width: 20px; height: 20px; }
+.cg-search-input { flex: 1; min-width: 0; padding: 14px 12px; border: 0; outline: 0; background: transparent; font-size: 1rem; }
+.cg-search-input::-webkit-search-cancel-button { display: none; }
