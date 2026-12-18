@@ -30,3 +30,7 @@
   background: var(--sage-light); color: var(--forest);
 }
 .cg-cat.is-active b { background: rgba(255, 255, 255, .2); color: var(--white); }
+
+/* =====  Slider harga ===== */
+.cg-range { width: 100%; accent-color: var(--orange); cursor: pointer; }
+.cg-range-out { display: block; margin-top: 8px; font-size: .9rem; font-weight: 700; color: var(--forest); }
