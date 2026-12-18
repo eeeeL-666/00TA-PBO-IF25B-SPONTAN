@@ -32,3 +32,10 @@
         '<span>' + LO.escapeHtml(c.name) + '</span><b>' + n + '</b></button></li>';
     }).join('');
   }
+ // Event klik kategori (delegasi)
+  function bindCategories(container, onSelect) {
+    container.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-cat]');
+      if (btn) onSelect(btn.getAttribute('data-cat'));
+    });
+  }
