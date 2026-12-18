@@ -76,3 +76,16 @@
     el.sort.value = 'default';
     apply(true);
   }
+
+    //  Tambah cepat dari kartu (1 unit, mulai besok 2 hari)
+  function quickAdd(btn) {
+    if (!LO.cart) { LO.toast('Keranjang belum tersedia.', 'error'); return; }
+    var id = btn.getAttribute('data-id');
+    var start = LO.addDays(LO.todayISO(), 1);
+    var res = LO.cart.add(id, 1, start, LO.addDays(start, 2));
+    if (!res.ok) { LO.toast(res.message, 'error'); return; }
+    LO.toast(LO.getProduct(id).name + ' ditambahkan ke keranjang', 'success');
+    btn.classList.add('is-done');
+    btn.innerHTML = LO.icons.check;
+    setTimeout(function () { btn.classList.remove('is-done'); btn.innerHTML = LO.icons.cart; }, 1500);
+  }
