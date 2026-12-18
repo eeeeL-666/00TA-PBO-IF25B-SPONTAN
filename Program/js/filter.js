@@ -39,3 +39,33 @@
       if (btn) onSelect(btn.getAttribute('data-cat'));
     });
   }
+
+   //  Slider harga
+  function bindPrice(slider, output, onChange) {
+    var b = priceBounds();
+    slider.min = b.min;
+    slider.max = b.max;
+    slider.step = 5000;
+    function label(v) { return Number(v) >= b.max ? 'Semua harga' : '≤ ' + LO.formatRupiah(v) + ' / hari'; }
+    slider.addEventListener('input', function () {
+      output.textContent = label(slider.value);
+      onChange(Number(slider.value) >= b.max ? 0 : Number(slider.value));
+    });
+    return {
+      set: function (v) {
+        slider.value = v ? v : b.max;
+        output.textContent = label(slider.value);
+      }
+    };
+  }
+
+  LO.filter = {
+    matches: matches,
+    matchesCategory: matchesCategory,
+    matchesPrice: matchesPrice,
+    priceBounds: priceBounds,
+    renderCategories: renderCategories,
+    bindCategories: bindCategories,
+    bindPrice: bindPrice
+  };
+})();
