@@ -72,3 +72,16 @@
       description: 'Isian hollow fiber yang hangat dan cepat kering. Model mummy dengan penutup kepala menjaga panas tubuh, dilengkapi resleting dua arah dan kantong kompresi.',
       specs: { Model: 'Mummy', 'Suhu nyaman': '10°C', 'Suhu ekstrem': '5°C', Berat: '1,3 kg', Bahan: 'Polyester + hollow fiber', Ukuran: '210 × 80 cm' }
     },
+     id: 'sleeping-pad', name: 'Sleeping Pad Ultralight', category: 'perlengkapan-tidur', price: 15000, stock: 15,
+      badge: null, rating: 4.6, reviews: 94, featured: false, images: img('sleeping-pad'),
+      short: 'Matras gulung ringan dengan lapisan aluminium penahan dingin.',
+      description: 'Matras ini melindungi dari dingin dan lembap tanah. Permukaan bergelombang memberi kenyamanan lebih, dan bisa digulung kecil untuk dipasang di luar carrier.',
+      specs: { Tipe: 'Foam gulung', Ketebalan: '1,2 cm', Berat: '0,45 kg', Ukuran: '180 × 55 cm', Lapisan: 'Aluminium foil' }
+    },
+    {
+      id: 'hammock-double', name: 'Hammock Double + Strap', category: 'perlengkapan-tidur', price: 25000, stock: 9,
+      badge: 'Baru', rating: 4.7, reviews: 37, featured: true, images: img('hammock-double'),
+      short: 'Hammock dua orang lengkap tali pengikat dan karabiner.',
+      description: 'Hammock parasut berkapasitas hingga 200 kg. Dilengkapi tree strap yang melindungi pohon, dua karabiner aluminium, dan kantong kecil yang mudah dibawa.',
+      specs: { Kapasitas: '2 orang / 200 kg', Berat: '0,6 kg', Bahan: 'Nylon parasut', Ukuran: '300 × 200 cm', Aksesori: 'Tree strap + karabiner' }
+    },
