@@ -38,3 +38,15 @@
 
     var searched = LO.products.filter(function (p) { return LO.search.matches(p, state.q); });
     var priced = searched.filter(function (p) { return LO.filter.matchesPrice(p, state.maxPrice); });
+  //  Hitung jumlah produk per kategori
+    var counts = { all: priced.length };
+    LO.categories.forEach(function (c) {
+      counts[c.id] = priced.filter(function (p) { return p.category === c.id; }).length;
+    });
+    LO.filter.renderCategories(el.cats, state.category, counts);
+
+    var list = priced.filter(function (p) { return LO.filter.matchesCategory(p, state.category); });
+    list = LO.sorting.sort(list, state.sort);
+
+    var visible = list.slice(0, state.limit);
+    el.grid.innerHTML = visible.map(LO.renderProductCard).join('');
