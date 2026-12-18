@@ -55,3 +55,7 @@
     el.count.innerHTML = list.length
       ? 'Menampilkan <strong>' + visible.length + '</strong> dari <strong>' + list.length + '</strong> produk'
       : 'Tidak ada produk yang cocok';
+
+     //  Empty state
+    el.empty.hidden = list.length !== 0;
+    el.grid.hidden = list.length === 0;
