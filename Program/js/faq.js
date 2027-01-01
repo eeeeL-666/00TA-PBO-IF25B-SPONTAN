@@ -17,3 +17,18 @@
   };
   LO.renderFaq(LO.faqs);
 })();
+
+/* Search */
+(function () {
+  'use strict';
+  var LO = window.LO;
+  var input = document.getElementById('fq-search');
+  LO.faqState = { q: '', cat: 'all' };
+  LO.filterFaq = function () {
+    var s = LO.faqState;
+    LO.renderFaq(LO.faqs.filter(function (f) {
+      return (s.cat === 'all' || f.cat === s.cat) && (f.q + ' ' + f.a).toLowerCase().indexOf(s.q) !== -1;
+    }));
+  };
+  input.addEventListener('input', function () { LO.faqState.q = input.value.trim().toLowerCase(); LO.filterFaq(); });
+})();
