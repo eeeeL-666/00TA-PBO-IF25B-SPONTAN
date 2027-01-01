@@ -38,3 +38,33 @@
   box.querySelector('button').addEventListener('click', function () { LO.storage.set(KEY, true); box.remove(); });
   nav.parentNode.insertBefore(box, nav);
 })();
+
+/*tautan wishlist */
+(function () {
+  'use strict';
+  var LO = window.LO;
+  var actions = document.querySelector('.nv-actions');
+  if (!actions) return;
+  var wrap = document.createElement('span');
+  wrap.className = 'ui-navlinks';
+  wrap.innerHTML = '<a href="' + LO.url('pages/wishlist.html') + '" aria-label="Wishlist">♡<b id="ui-wish" hidden></b></a>' +
+    '<a href="' + LO.url('pages/login.html') + '">Akun</a>';
+  actions.insertBefore(wrap, actions.firstChild);
+  function count() {
+    var n = LO.storage.get('longoutdoor_wishlist', []).length;
+    var b = document.getElementById('ui-wish');
+    b.textContent = n; b.hidden = !n;
+  }
+  window.addEventListener('lo:wishlist-updated', count);
+  window.addEventListener('storage', count);
+  count();
+})();
+
+(function () {
+  'use strict';
+  var LO = window.LO;
+  LO.loadStyle('css/features.css');
+  if (LO.wishlist) return;
+  LO.loadScript('js/wishlist.js');
+})();
+
