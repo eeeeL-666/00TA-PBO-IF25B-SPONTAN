@@ -32,3 +32,21 @@
   };
   input.addEventListener('input', function () { LO.faqState.q = input.value.trim().toLowerCase(); LO.filterFaq(); });
 })();
+
+/* Tabs */
+(function () {
+  'use strict';
+  var LO = window.LO;
+  var box = document.getElementById('fq-tabs');
+  var tabs = { all: 'Semua', sewa: 'Penyewaan', bayar: 'Pembayaran', barang: 'Barang' };
+  box.innerHTML = Object.keys(tabs).map(function (k) {
+    return '<button type="button" class="btn btn-outline btn-sm" data-cat="' + k + '" aria-pressed="' + (k === 'all') + '">' + tabs[k] + '</button>';
+  }).join('');
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-cat]');
+    if (!b) return;
+    LO.faqState.cat = b.getAttribute('data-cat');
+    LO.qsa('[data-cat]', box).forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    LO.filterFaq();
+  });
+})();
