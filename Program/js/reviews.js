@@ -41,3 +41,21 @@
     LO.toast('Terima kasih atas ulasanmu', 'success');
   });
 })();
+
+(function () {
+  'use strict';
+  var LO = window.LO;
+  if (!LO.reviews) return;
+  var box = document.getElementById('rv-summary');
+  function render() {
+    var list = LO.reviews.all();
+    if (!list.length) { box.innerHTML = ''; return; }
+    var avg = list.reduce(function (s, r) { return s + r.rating; }, 0) / list.length;
+    box.innerHTML = '<strong>' + avg.toFixed(1) + ' dari 5 (' + list.length + ' ulasan)</strong>' + [5, 4, 3, 2, 1].map(function (n) {
+      var k = list.filter(function (r) { return r.rating === n; }).length;
+      return '<div>' + n + '★ <progress max="' + list.length + '" value="' + k + '"></progress> ' + k + '</div>';
+    }).join('');
+  }
+  window.addEventListener('lo:reviews-rendered', render);
+  render();
+})();
