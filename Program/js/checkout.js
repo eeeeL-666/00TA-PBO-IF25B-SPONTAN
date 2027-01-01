@@ -85,7 +85,9 @@
       }),
       subtotal: LO.cart.subtotal(),
       fee: LO.cart.serviceFee(),
+      discount: LO.promo ? LO.promo.discount() : 0,
       total: LO.cart.total()
+
     };
     var orders = LO.storage.get('longoutdoor_orders', []);
     orders.push(data);
