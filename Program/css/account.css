@@ -5,3 +5,5 @@
 .rv-list li { padding: 14px 0; border-bottom: 1px solid var(--line); }
 .rv-list small { margin-left: 8px; color: var(--muted); }
 .rv .stars { display: flex; width: 100px; color: var(--orange); }
+
+.rv-form { display: grid; gap: 10px; margin: 16px 0; }
