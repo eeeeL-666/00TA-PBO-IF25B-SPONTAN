@@ -17,3 +17,6 @@
 
 #ac-edit { margin: 16px 0; }
 
+.od { max-width: 760px; }
+.od-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 12px; }
+:root[data-theme="dark"] .od-card { background: #1b2a25; }
