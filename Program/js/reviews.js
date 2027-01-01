@@ -24,3 +24,20 @@
   document.getElementById('rv').hidden = false;
   LO.reviews.render();
 })();
+
+(function () {
+  'use strict';
+  var LO = window.LO;
+  if (!LO.reviews) return;
+  var form = document.getElementById('rv-form');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = form.elements.author.value.trim(), text = form.elements.text.value.trim();
+    if (name.length < 3 || text.length < 10) { LO.toast('Nama min. 3 dan ulasan min. 10 karakter.', 'error'); return; }
+    var list = LO.reviews.all();
+    list.unshift({ rid: 'r' + Date.now(), name: name, text: text, rating: Number(form.elements.rating.value), date: LO.todayISO() });
+    LO.reviews.save(list);
+    form.reset();
+    LO.toast('Terima kasih atas ulasanmu', 'success');
+  });
+})();
