@@ -7,3 +7,7 @@
 
 /* Search */
 .fq-search { width: 100%; margin-bottom: 16px; }
+
+/* Tabs */
+.fq-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.fq-tabs [aria-pressed="true"] { background: var(--forest); color: #fff; }
