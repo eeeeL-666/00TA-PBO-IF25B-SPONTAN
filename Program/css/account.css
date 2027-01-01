@@ -11,3 +11,6 @@
 .promo { display: flex; gap: 8px; margin: 12px 0 4px; }
 .promo .input { flex: 1; min-width: 0; }
 .promo-info button { border: 0; background: none; color: inherit; text-decoration: underline; }
+
+.ac { max-width: 520px; }
+.ac-form { display: grid; gap: 12px; }
