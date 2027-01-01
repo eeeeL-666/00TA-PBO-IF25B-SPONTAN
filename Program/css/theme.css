@@ -4,3 +4,21 @@
 /* toggle theme */
 .th-toggle { width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: inherit; font-size: 1.2rem; }
 .th-toggle:hover { border-color: var(--orange); }
+
+/* tema gelap */
+:root[data-theme="dark"] { --cream: #121c19; --charcoal: #e4e8e3; --muted: #9fb0a7; --line: #2c3d37; --sage-light: #1f302a; }
+:root[data-theme="dark"] h1,
+:root[data-theme="dark"] h2,
+:root[data-theme="dark"] h3,
+:root[data-theme="dark"] h4 { color: #eef3ee; }
+:root[data-theme="dark"] .nv,
+:root[data-theme="dark"] .nv-menu,
+:root[data-theme="dark"] .section--white { background: #16231f; }
+:root[data-theme="dark"] .nv-logo-text,
+:root[data-theme="dark"] .nv-link,
+:root[data-theme="dark"] .nv-cart { color: #e4e8e3; }
+:root[data-theme="dark"] .nv-search,
+:root[data-theme="dark"] .input,
+:root[data-theme="dark"] .select,
+:root[data-theme="dark"] .textarea,
+:root[data-theme="dark"] .nv-search-input { background: #1b2a25; color: #e4e8e3; border-color: var(--line); }
