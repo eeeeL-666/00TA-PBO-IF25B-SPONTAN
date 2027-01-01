@@ -20,3 +20,21 @@
   });
 })();
 
+/* tambah hasil rancana ke keranjang */
+(function () {
+  'use strict';
+  var LO = window.LO;
+  var out = document.getElementById('hm-plan-out');
+  document.getElementById('hm-plan').addEventListener('submit', function () {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn btn-dark hm-plan-add'; b.textContent = 'Tambah semua ke keranjang';
+    out.appendChild(b);
+  });
+  out.addEventListener('click', function (e) {
+    if (!e.target.closest('.hm-plan-add')) return;
+    var s = LO.addDays(LO.todayISO(), 1), end = LO.addDays(s, LO.lastPlan.days);
+    var failed = LO.lastPlan.items.filter(function (x) { return !LO.cart.add(x.p.id, x.qty, s, end).ok; });
+    LO.toast(failed.length ? 'Sebagian barang melebihi stok.' : 'Semua ditambahkan ke keranjang', failed.length ? 'error' : 'success');
+  });
+})();
+
