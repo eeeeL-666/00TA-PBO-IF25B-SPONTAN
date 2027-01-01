@@ -7,3 +7,7 @@
 .rv .stars { display: flex; width: 100px; color: var(--orange); }
 
 .rv-form { display: grid; gap: 10px; margin: 16px 0; }
+
+.promo { display: flex; gap: 8px; margin: 12px 0 4px; }
+.promo .input { flex: 1; min-width: 0; }
+.promo-info button { border: 0; background: none; color: inherit; text-decoration: underline; }
