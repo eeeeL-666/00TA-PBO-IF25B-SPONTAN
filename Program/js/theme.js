@@ -31,3 +31,19 @@
   actions.insertBefore(btn, actions.firstChild);
   paint();
 })();
+
+/* preferensi sistem */
+(function () {
+  'use strict';
+  var LO = window.LO;
+  if (!window.matchMedia || LO.storage.get('longoutdoor_theme', null)) return;
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  function follow() {
+    if (LO.storage.get('longoutdoor_theme', null)) return;
+    LO.theme.apply(mq.matches ? 'dark' : 'light');
+    var b = document.getElementById('th-toggle');
+    if (b) b.textContent = mq.matches ? '☀' : '☾';
+  }
+  if (mq.addEventListener) mq.addEventListener('change', follow);
+  follow();
+})();
