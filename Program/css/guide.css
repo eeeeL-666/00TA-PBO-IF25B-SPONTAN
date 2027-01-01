@@ -4,3 +4,7 @@
 .gd-steps li { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; }
 :root[data-theme="dark"] .gd-steps li { background: #1b2a25; }
 
+/* checklist perlengkapan */
+.gd-h { margin: 32px 0 12px; }
+.gd-check li { padding: 6px 0; border-bottom: 1px solid var(--line); }
+
