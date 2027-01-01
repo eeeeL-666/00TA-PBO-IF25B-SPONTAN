@@ -59,3 +59,25 @@
   window.addEventListener('lo:reviews-rendered', render);
   render();
 })();
+
+(function () {
+  'use strict';
+  var LO = window.LO;
+  if (!LO.reviews) return;
+  var ul = document.getElementById('rv-list');
+  function add() {
+    LO.qsa('li[data-rid]', ul).forEach(function (li) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn btn-outline btn-sm rv-del'; b.textContent = 'Hapus';
+      li.appendChild(b);
+    });
+  }
+  ul.addEventListener('click', function (e) {
+    var b = e.target.closest('.rv-del');
+    if (!b) return;
+    var rid = b.closest('li').getAttribute('data-rid');
+    LO.reviews.save(LO.reviews.all().filter(function (r) { return r.rid !== rid; }));
+  });
+  window.addEventListener('lo:reviews-rendered', add);
+  add();
+})();
