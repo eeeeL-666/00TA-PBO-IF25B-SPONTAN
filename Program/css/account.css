@@ -1,0 +1,29 @@
+.pd-share { display: flex; gap: 14px; margin-top: 16px; font-weight: 600; }
+.pd-share button { border: 0; background: none; color: inherit; font-weight: 600; text-decoration: underline; }
+
+.rv { max-width: 760px; }
+.rv-list li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.rv-list small { margin-left: 8px; color: var(--muted); }
+.rv .stars { display: flex; width: 100px; color: var(--orange); }
+
+.rv-form { display: grid; gap: 10px; margin: 16px 0; }
+
+.promo { display: flex; gap: 8px; margin: 12px 0 4px; }
+.promo .input { flex: 1; min-width: 0; }
+.promo-info button { border: 0; background: none; color: inherit; text-decoration: underline; }
+
+.ac { max-width: 520px; }
+.ac-form { display: grid; gap: 12px; }
+
+#ac-edit { margin: 16px 0; }
+
+.od { max-width: 760px; }
+.od-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 12px; }
+:root[data-theme="dark"] .od-card { background: #1b2a25; }
+
+.od-tag { color: var(--danger); font-weight: 700; }
+
+@media print {
+  body[data-page="orders"] .od-card:not(.is-print), body[data-page="orders"] .page-header, .od-card button { display: none; }
+}
+

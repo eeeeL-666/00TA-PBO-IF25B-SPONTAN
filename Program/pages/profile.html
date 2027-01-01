@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profil — LongOutdoor</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/navbar.css">
+  <link rel="stylesheet" href="../css/account.css">
+  <link rel="stylesheet" href="../css/footer.css">
+</head>
+<body data-page="profile" data-root="../">
+  <div id="site-navbar"></div>
+  <main id="main">
+    <section class="page-header"><div class="container">
+      <ol class="breadcrumb" aria-label="Breadcrumb"><li><a href="../index.html">Beranda</a></li><li aria-current="page">Profil</li></ol>
+      <h1>Profil</h1><p>Akun demo, data hanya tersimpan di browser ini.</p>
+    </div></section>
+    <section class="section--tight"><div class="container ac">
+      <div id="ac-profile"></div>
+
+       <form class="ac-form" id="ac-edit">
+        <input class="input" name="name" placeholder="Nama" aria-label="Nama" required minlength="3">
+        <input class="input" name="phone" placeholder="Telepon" aria-label="Telepon" required>
+        <textarea class="textarea" name="address" rows="3" placeholder="Alamat" aria-label="Alamat"></textarea>
+        <button class="btn btn-primary" type="submit">Simpan</button>
+      </form>
+
+        <p><a href="orders.html"><strong>Lihat pesanan saya</strong></a></p>
+      <button type="button" class="btn btn-outline" id="ac-logout">Keluar</button>
+    </div></section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="../js/utils.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/cart-store.js"></script>
+  <script src="../js/navbar.js"></script>
+  <script src="../js/footer.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/profile.js"></script>
+</body>
+</html>
