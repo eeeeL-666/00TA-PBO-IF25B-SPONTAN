@@ -22,3 +22,7 @@
 :root[data-theme="dark"] .od-card { background: #1b2a25; }
 
 .od-tag { color: var(--danger); font-weight: 700; }
+
+@media print {
+  body[data-page="orders"] .od-card:not(.is-print), body[data-page="orders"] .page-header, .od-card button { display: none; }
+}
