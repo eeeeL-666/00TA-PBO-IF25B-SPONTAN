@@ -22,3 +22,11 @@
 :root[data-theme="dark"] .select,
 :root[data-theme="dark"] .textarea,
 :root[data-theme="dark"] .nv-search-input { background: #1b2a25; color: #e4e8e3; border-color: var(--line); }
+
+/* tema gelap beranda */
+:root[data-theme="dark"] .hm-why-card,
+:root[data-theme="dark"] .hm-testi,
+:root[data-theme="dark"] .hm-testi-card,
+:root[data-theme="dark"] .hm-cat,
+:root[data-theme="dark"] .hm-cat-card,
+:root[data-theme="dark"] [class^="hm-"] blockquote { background: #1b2a25; color: #e4e8e3; border-color: var(--line); }
