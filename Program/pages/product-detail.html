@@ -64,6 +64,12 @@
         </section>
         <section class="section--tight"><div class="container rv" id="rv" hidden>
       <h2>Ulasan Penyewa</h2>
+      <form class="rv-form" id="rv-form" novalidate>
+        <input class="input" name="author" placeholder="Nama" aria-label="Nama">
+        <select class="select" name="rating" aria-label="Rating"><option value="5">5 bintang</option><option value="4">4 bintang</option><option value="3">3 bintang</option><option value="2">2 bintang</option><option value="1">1 bintang</option></select>
+        <textarea class="textarea" name="text" rows="3" maxlength="300" placeholder="Ceritakan pengalamanmu" aria-label="Ulasan"></textarea>
+        <button class="btn btn-primary" type="submit">Kirim Ulasan</button>
+      </form>
       </div>
     </section>
   </main>
