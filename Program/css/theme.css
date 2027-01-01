@@ -30,3 +30,23 @@
 :root[data-theme="dark"] .hm-cat,
 :root[data-theme="dark"] .hm-cat-card,
 :root[data-theme="dark"] [class^="hm-"] blockquote { background: #1b2a25; color: #e4e8e3; border-color: var(--line); }
+
+/* tema gelap produk */
+:root[data-theme="dark"] .pc,
+:root[data-theme="dark"] .cg-sidebar,
+:root[data-theme="dark"] .cg-search-input,
+:root[data-theme="dark"] .cg-empty,
+:root[data-theme="dark"] .pd-rent,
+:root[data-theme="dark"] .pd-main,
+:root[data-theme="dark"] .pd-specs,
+:root[data-theme="dark"] .cr-list-wrap,
+:root[data-theme="dark"] .cr-summary,
+:root[data-theme="dark"] .cr-empty,
+:root[data-theme="dark"] .co-form fieldset,
+:root[data-theme="dark"] .co-summary,
+:root[data-theme="dark"] .co-success-card,
+:root[data-theme="dark"] .ab-card,
+:root[data-theme="dark"] .ct-card,
+:root[data-theme="dark"] .ct-form { background: #1b2a25; color: #e4e8e3; border-color: var(--line); }
+:root[data-theme="dark"] .pd-specs th,
+:root[data-theme="dark"] .pd-specs td { background: transparent; color: #e4e8e3; }
