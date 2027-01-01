@@ -256,8 +256,18 @@
     <!-- hapus riwayat diliat -->
       <button type="button" class="btn btn-outline btn-sm" id="hm-recent-clear">Hapus riwayat</button>
       <div class="hm-recent-grid" id="hm-recent-grid"></div>
-
     <div id="site-footer"></div>
+
+    <!-- kalkulator perlengkapan beranda -->
+    <section class="section section--white"><div class="container">
+      <div class="section-head"><h2>Rencanakan Perlengkapan</h2><p>Isi jumlah orang dan lama perjalanan.</p></div>
+      <form class="hm-plan" id="hm-plan">
+        <label>Orang <input class="input" name="people" type="number" min="1" max="6" value="2"></label>
+        <label>Hari <input class="input" name="days" type="number" min="1" max="14" value="2"></label>
+        <button class="btn btn-primary" type="submit">Hitung</button>
+      </form>
+      <div id="hm-plan-out" aria-live="polite"></div>
+    </div></section>
 
     <script src="js/utils.js"></script>
     <script src="js/data.js"></script>
