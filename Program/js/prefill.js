@@ -8,3 +8,12 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fill); else fill();
 })();
+
+(function () {
+  'use strict';
+  var LO = window.LO;
+  var p = document.getElementById('co-login'), me = LO.auth.current();
+  if (!p) return;
+  p.innerHTML = me ? 'Masuk sebagai <strong>' + LO.escapeHtml(me.name) + '</strong>'
+    : 'Punya akun? <a href="login.html"><strong>Masuk</strong></a> agar data terisi otomatis.';
+})();
