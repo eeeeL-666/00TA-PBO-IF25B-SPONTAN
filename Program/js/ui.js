@@ -24,3 +24,17 @@
   window.addEventListener('scroll', update, { passive: true });
   update();
 })();
+
+/* bar pengumuman */
+(function () {
+  'use strict';
+  var LO = window.LO;
+  var KEY = 'longoutdoor_announce_closed';
+  var nav = document.getElementById('site-navbar');
+  if (!nav || LO.storage.get(KEY, false)) return;
+  var box = document.createElement('div');
+  box.className = 'ui-announce';
+  box.innerHTML = '<span>Sewa minimal 1 hari. Pesan lebih awal untuk akhir pekan.</span><button type="button" aria-label="Tutup pengumuman">&times;</button>';
+  box.querySelector('button').addEventListener('click', function () { LO.storage.set(KEY, true); box.remove(); });
+  nav.parentNode.insertBefore(box, nav);
+})();
