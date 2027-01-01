@@ -62,3 +62,27 @@
   box.addEventListener('lo:orders-rendered', add);
   add();
 })();
+
+(function () {
+  'use strict';
+  var LO = window.LO;
+  var box = document.getElementById('od-list');
+  function order(el) {
+    var code = el.closest('.od-card').getAttribute('data-code');
+    return LO.orders.all().filter(function (o) { return o.code === code; })[0];
+  }
+  function add() {
+    LO.qsa('.od-card', box).forEach(function (card) {
+      card.insertAdjacentHTML('beforeend', '<button type="button" class="btn btn-primary btn-sm od-again">Pesan lagi</button> ');
+    });
+  }
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('.od-again');
+    if (!b) return;
+    var s = LO.addDays(LO.todayISO(), 1);
+    var failed = order(b).items.filter(function (i) { return !LO.cart.add(i.id, i.qty, s, LO.addDays(s, i.days)).ok; });
+    LO.toast(failed.length ? 'Sebagian barang melebihi stok.' : 'Masuk ke keranjang', failed.length ? 'error' : 'success');
+  });
+  box.addEventListener('lo:orders-rendered', add);
+  add();
+})();
