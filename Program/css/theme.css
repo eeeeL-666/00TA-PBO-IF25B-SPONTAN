@@ -1,2 +1,6 @@
 /* tema tersimpan */
 :root[data-theme="dark"] { color-scheme: dark; }
+
+/* toggle theme */
+.th-toggle { width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: inherit; font-size: 1.2rem; }
+.th-toggle:hover { border-color: var(--orange); }
