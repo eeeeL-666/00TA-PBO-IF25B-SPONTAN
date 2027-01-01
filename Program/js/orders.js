@@ -86,3 +86,29 @@
   box.addEventListener('lo:orders-rendered', add);
   add();
 })();
+
+(function () {
+  'use strict';
+  var LO = window.LO;
+  var box = document.getElementById('od-list');
+  function order(el) {
+    var code = el.closest('.od-card').getAttribute('data-code');
+    return LO.orders.all().filter(function (o) { return o.code === code; })[0];
+  }
+  function add() {
+    LO.qsa('.od-card', box).forEach(function (card) {
+      card.insertAdjacentHTML('beforeend', '<button type="button" class="btn btn-outline btn-sm od-print">Cetak</button>');
+    });
+  }
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('.od-print');
+    if (!b) return;
+    var card = b.closest('.od-card');
+    card.querySelector('details').open = true;
+    card.classList.add('is-print');
+    window.print();
+    card.classList.remove('is-print');
+  });
+  box.addEventListener('lo:orders-rendered', add);
+  add();
+})();
