@@ -45,3 +45,17 @@
     });
   });
 })();
+
+(function () {
+  'use strict';
+  var LO = window.LO;
+  var f = document.getElementById('ac-login');
+  if (!f) return;
+  if (LO.auth.current()) { location.replace('profile.html'); return; }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    LO.auth.login(f.elements.email.value, f.elements.password.value).then(function (r) {
+      if (r.ok) location.href = 'profile.html'; else LO.toast(r.message, 'error');
+    });
+  });
+})();
