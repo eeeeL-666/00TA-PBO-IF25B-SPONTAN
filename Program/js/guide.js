@@ -14,3 +14,18 @@
     LO.storage.set(KEY, picked);
   });
 })();
+
+/* progres ceklis */
+(function () {
+  'use strict';
+  var LO = window.LO;
+  var list = document.getElementById('gd-check');
+  function update() {
+    var all = LO.qsa('input', list), n = LO.qsa('input:checked', list).length;
+    document.getElementById('gd-progress').max = all.length;
+    document.getElementById('gd-progress').value = n;
+    document.getElementById('gd-progress-text').textContent = n + ' dari ' + all.length + ' siap';
+  }
+  list.addEventListener('change', update);
+  update();
+})();
