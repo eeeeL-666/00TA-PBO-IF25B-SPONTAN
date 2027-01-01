@@ -61,3 +61,11 @@
 /* pengumuman */
 .ui-announce { display: flex; justify-content: center; align-items: center; gap: 12px; padding: 8px 16px; background: var(--forest); color: #fff; font-size: .9rem; text-align: center; }
 .ui-announce button { border: 0; background: none; color: inherit; font-size: 1.3rem; }
+
+/* tautan navigasi */
+.ui-navlinks { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: .9rem; }
+.ui-navlinks b { font-size: .7rem; background: var(--orange); color: #fff; border-radius: 99px; padding: 0 5px; vertical-align: top; }
+@media (max-width: 520px) {
+  .nv-logo-text { display: none; }
+  .nv-actions { gap: 6px; }
+}
