@@ -1,0 +1,6 @@
+/* style produk terakhir diliat */
+.hm-recent-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+
+/* style form rancangan */
+.hm-plan { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 16px; }
+.hm-plan label { display: grid; font-weight: 600; }

@@ -248,7 +248,26 @@
                 </div>
             </div>
         </section>
-    </main>
+    
+        <!-- produk terakhir diliat beranda -->
+    <section class="section" id="hm-recent" hidden><div class="container">
+      <div class="section-head"><h2>Terakhir Kamu Lihat</h2></div>
+    <!-- hapus riwayat diliat -->
+      <button type="button" class="btn btn-outline btn-sm" id="hm-recent-clear">Hapus riwayat</button>
+      <div class="hm-recent-grid" id="hm-recent-grid"></div>
+    <div id="site-footer"></div>
+
+    <!-- kalkulator perlengkapan beranda -->
+    <section class="section section--white"><div class="container">
+      <div class="section-head"><h2>Rencanakan Perlengkapan</h2><p>Isi jumlah orang dan lama perjalanan.</p></div>
+      <form class="hm-plan" id="hm-plan">
+        <label>Orang <input class="input" name="people" type="number" min="1" max="6" value="2"></label>
+        <label>Hari <input class="input" name="days" type="number" min="1" max="14" value="2"></label>
+        <button class="btn btn-primary" type="submit">Hitung</button>
+      </form>
+      <div id="hm-plan-out" aria-live="polite"></div>
+    </div></section>
+</main>
 
     <div id="site-footer"></div>
 
@@ -260,6 +279,14 @@
     <script src="js/categories.js"></script>
     <script src="js/featured-products.js"></script>
     <script src="js/home.js"></script>
+
+    <!-- source ke js product card -->
+  <script src="js/product-card.js"></script>
+  <!-- source ke js recent -->
+  <script src="js/recent.js"></script>
+  <!-- source ke js planner -->
+  <script src="js/planner.js"></script>
+
 </body>
 
 </html>
