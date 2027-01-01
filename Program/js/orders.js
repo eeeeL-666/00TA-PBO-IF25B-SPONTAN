@@ -16,3 +16,23 @@
   };
   LO.orders.render();
 })();
+
+(function () {
+  'use strict';
+  var LO = window.LO;
+  var box = document.getElementById('od-list');
+  function order(el) {
+    var code = el.closest('.od-card').getAttribute('data-code');
+    return LO.orders.all().filter(function (o) { return o.code === code; })[0];
+  }
+  function add() {
+    LO.qsa('.od-card', box).forEach(function (card) {
+      var o = order(card);
+      card.insertAdjacentHTML('beforeend', '<details><summary>Rincian</summary><ul>' + o.items.map(function (i) {
+        return '<li>' + LO.escapeHtml(i.name) + ' — ' + i.qty + ' × ' + i.days + ' hari: ' + LO.formatRupiah(i.subtotal) + '</li>';
+      }).join('') + '</ul><p>Biaya layanan ' + LO.formatRupiah(o.fee) + (o.discount ? ', potongan ' + LO.formatRupiah(o.discount) : '') + '</p></details>');
+    });
+  }
+  box.addEventListener('lo:orders-rendered', add);
+  add();
+})();
