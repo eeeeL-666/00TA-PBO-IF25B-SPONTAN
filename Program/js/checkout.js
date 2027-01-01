@@ -87,6 +87,76 @@
       fee: LO.cart.serviceFee(),
       discount: LO.promo ? LO.promo.discount() : 0,
       total: LO.cart.total()
+          };
+    var orders = LO.storage.get('longoutdoor_orders', []);
+    orders.push(data);
+    LO.storage.set('longoutdoor_orders', orders);
+    LO.storage.set('longoutdoor_last_order', data);
+    LO.cart.clear();
+    showSuccess(data);
+  }
+
+  function showSuccess(o) {
+    var methodLabel = { ambil: 'Ambil di basecamp', antar: 'Diantar ke alamat' }[o.method] || o.method;
+    var payLabel = { transfer: 'Transfer bank', qris: 'QRIS', cod: 'Bayar saat ambil' }[o.payment] || o.payment;
+    var box = document.getElementById('co-success');
+    box.innerHTML =
+      '<div class="co-success-card">' +
+        '<div class="co-success-ico">' + LO.icons.check + '</div>' +
+        '<h2>Pesanan Berhasil Dibuat!</h2>' +
+        '<p>Terima kasih, <strong>' + LO.escapeHtml(o.customer.name) + '</strong>. Konfirmasi akan dikirim ke <strong>' + LO.escapeHtml(o.customer.email) + '</strong>.</p>' +
+        '<div class="co-code"><span>Kode pesanan</span><strong id="co-code">' + o.code + '</strong></div>' +
+        '<ul class="co-success-list">' + o.items.map(function (i) {
+          return '<li><span>' + LO.escapeHtml(i.name) + ' <small>(' + i.qty + ' × ' + i.days + ' hari)</small></span><b>' + LO.formatRupiah(i.subtotal) + '</b></li>';
+        }).join('') + '</ul>' +
+        '<dl class="co-success-meta">' +
+          '<div><dt>Periode sewa</dt><dd>' + LO.formatDate(o.start) + ' – ' + LO.formatDate(o.end) + '</dd></div>' +
+          '<div><dt>Pengambilan</dt><dd>' + methodLabel + '</dd></div>' +
+          '<div><dt>Pembayaran</dt><dd>' + payLabel + '</dd></div>' +
+          '<div><dt>Total</dt><dd class="is-total">' + LO.formatRupiah(o.total) + '</dd></div>' +
+        '</dl>' +
+        '<p class="co-demo">Ini adalah demo frontend Tahap 1 — belum ada pembayaran atau backend sungguhan.</p>' +
+        '<div class="co-success-actions">' +
+          '<a class="btn btn-primary" href="catalog.html">Sewa Lagi</a>' +
+          '<a class="btn btn-outline" href="../index.html">Kembali ke Beranda</a>' +
+        '</div>' +
+      '</div>';
+    document.getElementById('co-layout').hidden = true;
+    document.getElementById('co-empty').hidden = true;
+    box.hidden = false;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function init() {
+    form = document.getElementById('co-form');
+    if (!form) return;
+    document.getElementById('co-empty-ico').innerHTML = LO.icons.cart;
+
+    if (LO.cart.isEmpty()) {
+      document.getElementById('co-layout').hidden = true;
+      document.getElementById('co-empty').hidden = false;
+      return;
+    }
+
+    // Tanggal awal diambil dari keranjang
+    var today = LO.todayISO();
+    form.elements.start.min = today;
+    form.elements.start.value = LO.cart.earliestStart() >= today ? LO.cart.earliestStart() : LO.addDays(today, 1);
+    var end = LO.cart.latestEnd();
+    form.elements.end.value = end > form.elements.start.value ? end : LO.addDays(form.elements.start.value, 2);
+    form.elements.end.min = LO.addDays(form.elements.start.value, 1);
+    onDateChange();
+
+    renderSummary();
+    ctl = LO.formUtil.attach(form, buildSchema(), placeOrder);
+    form.elements.start.addEventListener('change', function () { onDateChange(); ctl.validateField('end'); });
+    form.elements.end.addEventListener('change', onDateChange);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
 
     };
     var orders = LO.storage.get('longoutdoor_orders', []);
