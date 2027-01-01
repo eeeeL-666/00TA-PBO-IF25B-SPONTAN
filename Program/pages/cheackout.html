@@ -138,7 +138,7 @@
 
             <button class="btn btn-primary btn-block co-submit" type="submit">Buat Pesanan</button>
           </form>
-          
+
           <form class="co-form" id="co-form" novalidate>
             <fieldset class="co-card">
               <legend>Data Penyewa</legend>
@@ -222,6 +222,12 @@
               <div><dt>Subtotal sewa</dt><dd id="co-subtotal">Rp 0</dd></div>
               <div><dt>Biaya layanan</dt><dd id="co-fee">Rp 0</dd></div>
             </dl>
+            <form class="promo" id="promo-form">
+              <input class="input" name="code" placeholder="Kode promo" aria-label="Kode promo">
+              <button class="btn btn-outline btn-sm" type="submit">Pakai</button>
+            </form>
+            <p class="promo-info" id="promo-info"></p>
+            
             <div class="co-total"><span>Total</span><strong id="co-total">Rp 0</strong></div>
             <a class="co-edit" href="cart.html">Ubah isi keranjang</a>
           </aside>
