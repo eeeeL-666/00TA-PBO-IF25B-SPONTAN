@@ -69,3 +69,9 @@
   .nv-logo-text { display: none; }
   .nv-actions { gap: 6px; }
 }
+
+/* tautan skip */
+.ui-skip { position: absolute; left: -9999px; }
+.ui-skip:focus { left: 12px; top: 12px; z-index: 300; background: #fff; color: #173F35; padding: 8px 14px; border-radius: 8px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+@media print { #site-navbar, #site-footer, .ui-top, .ui-announce, .ui-progress, .th-toggle { display: none !important; } }
