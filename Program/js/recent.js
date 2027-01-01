@@ -15,3 +15,13 @@
     LO.toast(res.ok ? 'Ditambahkan ke keranjang' : res.message, res.ok ? 'success' : 'error');
   });
 })();
+
+/* hapus riwayat di lihat */
+(function () {
+  'use strict';
+  var LO = window.LO;
+  document.getElementById('hm-recent-clear').addEventListener('click', function () {
+    LO.storage.remove('longoutdoor_recent');
+    document.getElementById('hm-recent').hidden = true;
+  });
+})();
