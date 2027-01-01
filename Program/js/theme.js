@@ -10,3 +10,24 @@
   };
   LO.theme.apply(LO.theme.get());
 })();
+
+/* toggle theme */
+(function () {
+  'use strict';
+  var LO = window.LO;
+  var actions = document.querySelector('.nv-actions');
+  if (!actions) return;
+  var btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'th-toggle'; btn.id = 'th-toggle';
+  function paint() {
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    btn.textContent = dark ? '☀' : '☾';
+    btn.setAttribute('aria-label', dark ? 'Pakai tema terang' : 'Pakai tema gelap');
+  }
+  btn.addEventListener('click', function () {
+    LO.theme.set(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    paint();
+  });
+  actions.insertBefore(btn, actions.firstChild);
+  paint();
+})();
