@@ -68,3 +68,11 @@
   LO.loadScript('js/wishlist.js');
 })();
 
+/* aksesbilitas, gerak minimal, dan cetak */
+(function () {
+  'use strict';
+  var LO = window.LO;
+  var a = document.createElement('a');
+  a.href = '#main'; a.className = 'ui-skip'; a.textContent = 'Lewati ke konten';
+  document.body.insertBefore(a, document.body.firstChild);
+})();
