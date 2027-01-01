@@ -1,0 +1,13 @@
+/* FAQ Styles */
+.fq { max-width: 760px; }
+.fq details { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 10px; }
+.fq summary { font-weight: 700; cursor: pointer; }
+.fq details p { margin-top: 10px; color: var(--muted); }
+:root[data-theme="dark"] .fq details { background: #1b2a25; }
+
+/* Search */
+.fq-search { width: 100%; margin-bottom: 16px; }
+
+/* Tabs */
+.fq-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.fq-tabs [aria-pressed="true"] { background: var(--forest); color: #fff; }
