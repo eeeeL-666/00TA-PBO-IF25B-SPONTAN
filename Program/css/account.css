@@ -1,0 +1,2 @@
+.pd-share { display: flex; gap: 14px; margin-top: 16px; font-weight: 600; }
+.pd-share button { border: 0; background: none; color: inherit; font-weight: 600; text-decoration: underline; }
