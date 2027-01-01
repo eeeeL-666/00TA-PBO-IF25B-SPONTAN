@@ -4,3 +4,6 @@
 .fq summary { font-weight: 700; cursor: pointer; }
 .fq details p { margin-top: 10px; color: var(--muted); }
 :root[data-theme="dark"] .fq details { background: #1b2a25; }
+
+/* Search */
+.fq-search { width: 100%; margin-bottom: 16px; }
