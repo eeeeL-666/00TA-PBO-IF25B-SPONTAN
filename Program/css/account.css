@@ -1,2 +1,7 @@
 .pd-share { display: flex; gap: 14px; margin-top: 16px; font-weight: 600; }
 .pd-share button { border: 0; background: none; color: inherit; font-weight: 600; text-decoration: underline; }
+
+.rv { max-width: 760px; }
+.rv-list li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.rv-list small { margin-left: 8px; color: var(--muted); }
+.rv .stars { display: flex; width: 100px; color: var(--orange); }
