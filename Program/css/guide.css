@@ -1,0 +1,6 @@
+/* halaman panduan sewa */
+.gd { max-width: 760px; }
+.gd-steps { display: grid; gap: 12px; }
+.gd-steps li { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; }
+:root[data-theme="dark"] .gd-steps li { background: #1b2a25; }
+
