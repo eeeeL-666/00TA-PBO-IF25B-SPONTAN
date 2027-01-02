@@ -1,3 +1,8 @@
+/* ==========================================================================
+   LongOutdoor — catalog.js  (orkestrator halaman katalog)
+   Pemilik: Ajijah  |  Commit terkait: J10, J11, J18, J19, J20, J21, J22
+   Menggabungkan modul search.js, filter.js, sorting.js, product-card.js.
+   ========================================================================== */
 (function () {
   'use strict';
   var LO = (window.LO = window.LO || {});
@@ -7,7 +12,18 @@
   var el = {};
   var searchCtl, priceCtl;
 
-  // Baca state dari URL (?q=&category=&sort=&max=)
+/* [J37] */
+  LO.catalogState = state;
+  state.minRating = 0;
+  LO.extraMatch = function (p) { return p.rating >= state.minRating; };
+  LO.applyCatalog = function () { apply(true); };
+/* [/J37] */
+/* [J38] */
+  state.ready = false;
+  var ratingMatch = LO.extraMatch;
+  LO.extraMatch = function (p) { return ratingMatch(p) && (!state.ready || p.stock >= 5); };
+/* [/J38] */
+  // [J19] Baca state dari URL (?q=&category=&sort=&max=)
   function readUrl() {
     var params = new URLSearchParams(window.location.search);
     var q = params.get('q');
@@ -19,7 +35,8 @@
     if (sort && LO.sorting.isValid(sort)) state.sort = sort;
     if (max > 0) state.maxPrice = max;
   }
-   // Tulis state ke URL tanpa reload
+
+  // [J19] Tulis state ke URL tanpa reload
   function writeUrl() {
     var params = new URLSearchParams();
     if (state.q) params.set('q', state.q);
@@ -32,13 +49,17 @@
     } catch (e) { /* file:// pada beberapa browser — abaikan */ }
   }
 
- //  Terapkan semua filter dan render
+  // [J10] Terapkan semua filter dan render
   function apply(resetLimit) {
     if (resetLimit) state.limit = PAGE_SIZE;
 
     var searched = LO.products.filter(function (p) { return LO.search.matches(p, state.q); });
     var priced = searched.filter(function (p) { return LO.filter.matchesPrice(p, state.maxPrice); });
-  //  Hitung jumlah produk per kategori
+
+/* [J37] */
+    priced = priced.filter(LO.extraMatch);
+/* [/J37] */
+    // [J15] Hitung jumlah produk per kategori
     var counts = { all: priced.length };
     LO.categories.forEach(function (c) {
       counts[c.id] = priced.filter(function (p) { return p.category === c.id; }).length;
@@ -51,21 +72,22 @@
     var visible = list.slice(0, state.limit);
     el.grid.innerHTML = visible.map(LO.renderProductCard).join('');
 
-    //  Jumlah hasil
+    // [J11] Jumlah hasil
     el.count.innerHTML = list.length
       ? 'Menampilkan <strong>' + visible.length + '</strong> dari <strong>' + list.length + '</strong> produk'
       : 'Tidak ada produk yang cocok';
 
-     //  Empty state
+    // [J18] Empty state
     el.empty.hidden = list.length !== 0;
     el.grid.hidden = list.length === 0;
 
-     //  Tombol "lebih banyak"
+    // [J20] Tombol "lebih banyak"
     el.moreWrap.hidden = list.length <= state.limit;
 
     writeUrl();
   }
-  //  Reset seluruh filter
+
+  // [J21] Reset seluruh filter
   function resetAll() {
     state.q = '';
     state.category = 'all';
@@ -77,7 +99,7 @@
     apply(true);
   }
 
-    //  Tambah cepat dari kartu (1 unit, mulai besok 2 hari)
+  // [J10] Tambah cepat dari kartu (1 unit, mulai besok 2 hari)
   function quickAdd(btn) {
     if (!LO.cart) { LO.toast('Keranjang belum tersedia.', 'error'); return; }
     var id = btn.getAttribute('data-id');
@@ -90,7 +112,7 @@
     setTimeout(function () { btn.classList.remove('is-done'); btn.innerHTML = LO.icons.cart; }, 1500);
   }
 
-    //  Drawer filter di mobile
+  // [J22] Drawer filter di mobile
   function setDrawer(open) {
     el.sidebar.classList.toggle('is-open', open);
     el.overlay.classList.toggle('is-open', open);
@@ -115,7 +137,7 @@
     LO.sorting.fillSelect(el.sort);
     readUrl();
 
-     searchCtl = LO.search.bind({
+    searchCtl = LO.search.bind({
       input: document.getElementById('cg-search'),
       clear: document.getElementById('cg-search-clear'),
       onChange: function (v) { state.q = v.trim(); apply(true); }
@@ -160,4 +182,3 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
-
