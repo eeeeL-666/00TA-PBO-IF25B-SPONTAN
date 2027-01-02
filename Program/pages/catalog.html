@@ -1,6 +1,9 @@
 <!DOCTYPE html>
-
-<!-- Struktur halaman katalog -->
+<!-- ==========================================================================
+     LongOutdoor — pages/catalog.html (Katalog Produk)
+     Pemilik: Ajijah  |  Commit terkait: J01, J02, J10, J11, J14, J16, J18, J20, J21, J22
+     ========================================================================== -->
+<!-- [J01] Struktur halaman katalog -->
 <html lang="id">
 <head>
   <meta charset="UTF-8">
@@ -17,13 +20,16 @@
   <link rel="stylesheet" href="../css/product-card.css">
   <link rel="stylesheet" href="../css/catalog.css">
   <link rel="stylesheet" href="../css/footer.css">
+<!-- [J25] -->
+  <link rel="stylesheet" href="../css/features.css">
+<!-- [/J25] -->
 </head>
 <body data-page="catalog" data-root="../">
 
   <div id="site-navbar"></div>
 
   <main id="main">
- <!--  Header halaman + breadcrumb -->
+    <!-- [J02] Header halaman + breadcrumb -->
     <section class="page-header">
       <div class="container">
         <ol class="breadcrumb" aria-label="Breadcrumb">
@@ -37,7 +43,8 @@
 
     <section class="section--tight">
       <div class="container cg-layout">
-<!-- Sidebar filter (jadi drawer di mobile —) -->
+
+        <!-- [J14] Sidebar filter (jadi drawer di mobile — [J22]) -->
         <aside class="cg-sidebar" id="cg-sidebar" aria-label="Filter produk">
           <div class="cg-side-head">
             <h2>Filter</h2>
@@ -47,19 +54,30 @@
             <h3>Kategori</h3>
             <ul class="cg-cats" id="cg-cats"></ul>
           </div>
-<!--  Filter harga -->
+          <!-- [J16] Filter harga -->
           <div class="cg-block">
             <h3>Harga Maksimum</h3>
             <input class="cg-range" id="cg-price" type="range" aria-label="Harga maksimum per hari">
             <output class="cg-range-out" id="cg-price-out" for="cg-price">Semua harga</output>
           </div>
-<!--  Reset filter -->
+<!-- [J37] -->
+          <div class="cg-block">
+            <h3>Rating</h3>
+            <select class="select" id="cg-rating" aria-label="Rating minimum">
+              <option value="0">Semua rating</option><option value="4.5">4.5 ke atas</option><option value="4.8">4.8 ke atas</option>
+            </select>
+          </div>
+<!-- [/J37] -->
+<!-- [J38] -->
+          <div class="cg-block"><label><input type="checkbox" id="cg-ready"> Stok banyak (5 unit ke atas)</label></div>
+<!-- [/J38] -->
+          <!-- [J21] Reset filter -->
           <button class="btn btn-outline btn-block" id="cg-reset" type="button">Reset Filter</button>
         </aside>
         <div class="cg-overlay" id="cg-overlay"></div>
 
         <div class="cg-main">
- <!-- Toolbar: pencarian, jumlah hasil, urutkan -->
+          <!-- [J11] Toolbar: pencarian, jumlah hasil, urutkan -->
           <div class="cg-toolbar">
             <form class="cg-search" id="cg-search-form" role="search" onsubmit="return false">
               <span class="cg-search-ico" aria-hidden="true"></span>
@@ -70,23 +88,31 @@
             <div class="cg-toolbar-row">
               <button class="btn btn-dark btn-sm cg-filter-open" id="cg-filter-open" type="button">Filter</button>
               <p class="cg-count" id="cg-count" aria-live="polite"></p>
+<!-- [J35] -->
+              <button type="button" class="btn btn-outline btn-sm" id="cg-view" aria-pressed="false">Tampilan daftar</button>
+<!-- [/J35] -->
               <div class="cg-sort">
                 <label for="cg-sort">Urutkan</label>
                 <select class="select" id="cg-sort"></select>
               </div>
             </div>
           </div>
- <!--  Grid produk -->
+
+<!-- [J39] -->
+          <div class="cg-chips" id="cg-chips" aria-label="Filter aktif"></div>
+<!-- [/J39] -->
+          <!-- [J10] Grid produk -->
           <div class="cg-grid" id="cg-grid"></div>
 
-<!--  Tampilan tidak ada hasil -->
+          <!-- [J18] Tampilan tidak ada hasil -->
           <div class="cg-empty" id="cg-empty" hidden>
             <div class="cg-empty-ico" id="cg-empty-ico"></div>
             <h3>Produk tidak ditemukan</h3>
             <p>Coba kata kunci lain atau hapus beberapa filter.</p>
             <button class="btn btn-primary" id="cg-reset-empty" type="button">Reset Semua Filter</button>
           </div>
- <!--  Muat lebih banyak -->
+
+          <!-- [J20] Muat lebih banyak -->
           <div class="cg-more" id="cg-more-wrap" hidden>
             <button class="btn btn-outline" id="cg-more" type="button">Tampilkan Lebih Banyak</button>
           </div>
@@ -107,5 +133,20 @@
   <script src="../js/filter.js"></script>
   <script src="../js/sorting.js"></script>
   <script src="../js/catalog.js"></script>
+<!-- [J25] -->
+  <script src="../js/wishlist.js"></script>
+<!-- [J30] -->
+  <script src="../js/compare.js"></script>
+<!-- [J35] -->
+  <script src="../js/catalog-extra.js"></script>
+<!-- [J41] -->
+  <script src="../js/suggest.js"></script>
+<!-- [J44] -->
+  <script src="../js/quickview.js"></script>
+<!-- [/J44] -->
+<!-- [/J41] -->
+<!-- [/J35] -->
+<!-- [/J30] -->
+<!-- [/J25] -->
 </body>
 </html>
